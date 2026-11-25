@@ -1,0 +1,8 @@
+[project]
+name = "syntropy"
+version = "0.0.0"
+requires-python = "==3.10.6"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"

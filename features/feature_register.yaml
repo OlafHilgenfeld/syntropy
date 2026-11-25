@@ -1,0 +1,1330 @@
+features:
+  a_alignment_strength:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_orientation_score
+    - a_direction_orientation_score
+    symmetry_class: invariant
+    value_type: float
+    description: Produkt der absoluten Farb- und Richtungsorientierung als Strukturstärke
+      in [0,1] (kein Defektmaß).
+    interpretability:
+      type: conditional
+      depends_on:
+      - a_color_orientation_score
+      - a_direction_orientation_score
+      stable_if:
+      - abs(a_color_orientation_score) > 0
+      - abs(a_direction_orientation_score) > 0
+      note: Aussage zur Ordnungsstärke ist stabiler, wenn beide Orientierungen klar
+        ausgeprägt sind.
+    notes: ''
+    tags: []
+  a_class_alternating:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_classes
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn Klassen auf kanonischer Farbsegment-Ebene alternieren, sonst
+      0.
+    notes: ''
+    tags: []
+  a_class_consistency:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    - a_segment_classes
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn Farben pro Klasse auf kanonischer Farbsegmentfolge jeweils
+      strikt sortiert sind und alle Klassen dieselbe Sortierrichtung teilen.
+    notes: ''
+    tags: []
+  a_class_is_clustered:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_seq_classes
+    - a_num_class_segments
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn jede Klasse in der kanonischen Sequenz in genau einem zusammenhängenden
+      Klassensegment vorkommt (sonst 0).
+    notes: ''
+    tags: []
+  a_class_palindrome:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_classes
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn Klassen auf kanonischer Farbsegment-Ebene palindromisch sind,
+      sonst 0.
+    notes: ''
+    tags: []
+  a_color_consistency:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_consistency_defect
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn a_color_consistency_defect == 0 gilt, sonst 0.
+    notes: ''
+    tags: []
+  a_color_consistency_defect:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    symmetry_class: invariant
+    value_type: int
+    description: Ordnungsdefekt der Farbsegmentfolge ohne direkten Fragmentierungsanteil.
+    interpretability:
+      type: conditional
+      depends_on:
+      - a_color_integrity_defect
+      stable_if:
+      - a_color_integrity_defect == 0
+      note: Aussage über Farbordnung ist nur stabil, wenn keine Farbfragmentierung
+        vorliegt.
+    notes: ''
+    tags: []
+  a_color_direction_aligned:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    - a_segment_directions
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn kanonische Segment-Richtungen ('up'/'down') zur globalen
+      Richtung der kanonischen Farbsegmentfolge passen (flat ignoriert), sonst 0.
+    notes: ''
+    tags: []
+  a_color_direction_alignment_defect:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_orientation_score
+    - a_direction_orientation_score
+    symmetry_class: invariant
+    value_type: float
+    description: Alignment-Defekt zwischen Farb- und Richtungsorientierung als 1-max(0,c*d)
+      in [0,1].
+    interpretability:
+      type: conditional
+      depends_on:
+      - a_color_orientation_score
+      - a_direction_orientation_score
+      stable_if:
+      - abs(a_color_orientation_score) > 0
+      - abs(a_direction_orientation_score) > 0
+      note: Alignment-Defekt ist nur stark interpretierbar, wenn Farb- und Richtungsorientierung
+        klar ausgeprägt sind.
+    notes: ''
+    tags: []
+  a_color_direction_alignment_quality:
+    axis: A
+    layer: composite
+    status: observing
+    deps:
+    - a_color_orientation_score
+    - a_direction_orientation_score
+    symmetry_class: invariant
+    value_type: float
+    description: Composite-Qualitätsmaß für Alignment/Antialignment als max(0,c*d)+0.5*max(0,-c*d)
+      zur Analyse und Scoring-Vorbereitung.
+    notes: ''
+    tags: []
+  a_color_direction_antialigned:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_orientation_score
+    - a_direction_orientation_score
+    - a_color_consistency_defect
+    - a_direction_consistency_defect
+    symmetry_class: invariant
+    value_type: int
+    description: 1 nur im strikt antiparallelen Sonderfall mit starker Orientierung
+      und defektfreier Farb-/Richtungsordnung, sonst 0.
+    notes: ''
+    tags: []
+  a_color_fragmentation_defects:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    symmetry_class: invariant
+    value_type: dict[int, int]
+    description: Farbfragmentierungsdefekt pro Farbe als Anzahl kanonischer Farbsegmente
+      dieser Farbe minus 1.
+    notes: ''
+    tags: []
+  a_color_global_inconsistency_defects:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_seq_colors
+    - a_seq_values
+    symmetry_class: invariant
+    value_type: dict[int, int]
+    description: Globaler LIS/LDS-Ordnungsdefekt pro Farbe als n minus Länge der
+      besten strikt auf- oder absteigenden Teilsequenz der extrahierten Farbwertsequenz.
+    notes: Gleichheit zählt nicht als monotoner Fortschritt; Rückgabe ist dict[color,
+      int].
+    tags: []
+  a_color_integrity_defect:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_num_color_segments
+    - a_num_colors
+    symmetry_class: invariant
+    value_type: int
+    description: Farbfragmentierungsdefekt als max(a_num_color_segments-a_num_colors,0).
+    notes: ''
+    tags: []
+  a_color_orientation_score:
+    axis: A
+    layer: structure
+    status: describing
+    deps:
+    - a_segment_colors
+    symmetry_class: antisymmetric
+    value_type: float
+    description: Globaler Farborientierungsscore der Segmentfarbenfolge in [-1,1] als
+      (up-down)/total.
+    interpretability:
+      type: conditional
+      depends_on:
+      - a_color_integrity_defect
+      stable_if:
+      - a_color_integrity_defect == 0
+      note: Farborientierung ist voll interpretierbar, wenn Farben nicht fragmentiert
+        sind; sonst bleibt sie ein weicher Hinweis.
+    notes: ''
+    tags: []
+  a_color_segments:
+    axis: A
+    layer: basis
+    status: observing
+    deps: []
+    symmetry_class: equivariant_reverse
+    value_type: list[list[tuple[int, ...]]]
+    description: Farbsegmente als Token-Listen aus kanonischer Zustandssequenz (maximal
+      zusammenhängende Tokens gleicher Farbe).
+    notes: ''
+    tags: []
+  a_dir_alternating:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_directions
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn kanonische Farbsegment-Richtungen (up/down) strikt alternieren,
+      sonst 0.
+    notes: ''
+    tags: []
+  a_dir_palindrome:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_directions
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn kanonische Farbsegment-Richtungen (up/down) palindromisch
+      sind, sonst 0.
+    notes: ''
+    tags: []
+  a_direction_consistency:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_direction_consistency_defect
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn a_direction_consistency_defect == 0 gilt, sonst 0.
+    notes: ''
+    tags: []
+  a_direction_consistency_defect:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_direction_unresolved_defect
+    - a_direction_plurality_defect
+    symmetry_class: invariant
+    value_type: int
+    description: Richtungsdefekt als Summe aus unresolved- und plurality-Anteil.
+    notes: ''
+    tags: []
+  a_direction_orientation_score:
+    axis: A
+    layer: structure
+    status: describing
+    deps:
+    - a_segment_colors
+    - a_segment_directions
+    symmetry_class: antisymmetric
+    value_type: float
+    description: Globaler Richtungsorientierungsscore richtungsklarer Farben in [-1,1]
+      als (up-down)/total.
+    interpretability:
+      type: conditional
+      depends_on:
+      - a_direction_unresolved_defect
+      stable_if:
+      - a_direction_unresolved_defect == 0
+      note: Richtungsorientierung ist voll interpretierbar, wenn keine Farben richtungsunaufgelöst
+        sind; sonst zeigt sie nur die Teilstruktur.
+    notes: ''
+    tags: []
+  a_direction_plurality_defect:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    - a_segment_directions
+    symmetry_class: invariant
+    value_type: int
+    description: Minderheit der globalen Richtungsstimmen unter richtungsklaren Farben.
+    interpretability:
+      type: conditional
+      depends_on:
+      - a_direction_unresolved_defect
+      stable_if:
+      - a_direction_unresolved_defect == 0
+      note: Aussage über Richtungspluralität ist nur stabil, wenn keine Farben mehr
+        richtungsunaufgelöst sind.
+    notes: ''
+    tags: []
+  a_direction_unresolved_defect:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl Farben, die über mehrere Farbsegmente verteilt und damit richtungsunaufgelöst
+      sind.
+    notes: ''
+    tags: []
+  a_dist_to_perfect:
+    axis: A
+    layer: structure
+    status: describing
+    deps:
+    - a_seq_colors
+    - a_seq_values
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl inverser Tokenpaare relativ zur lexikografischen Perfect-Zielordnung.
+    notes: Primäre Perfect-Distanz; direkte Ranginversions-Semantik.
+    tags: []
+  a_dist_to_perfect_legacy:
+    axis: A
+    layer: composite
+    status: observing
+    deps:
+    - a_segment_inconsistencies
+    - a_color_integrity_defect
+    - a_color_consistency_defect
+    - a_direction_consistency_defect
+    - a_color_direction_alignment_defect
+    symmetry_class: invariant
+    value_type: float
+    description: Historische additive Perfect-Defektlandschaft aus expliziten Perfect-Defektkomponenten.
+    notes: Legacy-/Diagnosefeature; nicht primäre Policy-Zielfunktion.
+    tags: []
+  a_dist_to_solved:
+    axis: A
+    layer: composite
+    status: observing
+    deps:
+    - a_color_global_inconsistency_defects
+    - a_color_fragmentation_defects
+    symmetry_class: invariant
+    value_type: int
+    description: Nicht-negative Distanz zum solved-Zustand als Summe globaler LIS/LDS-Farbordnungsdefekte
+      und Farbfragmentierungsdefekte pro Farbe; 0 = solved.
+    notes: Verwendet a_color_global_inconsistency_defects plus a_color_fragmentation_defects;
+      a_segment_inconsistencies bleibt nur lokales Diagnosefeature.
+    tags: []
+  a_is_perfect:
+    axis: A
+    layer: composite
+    status: observing
+    deps:
+    - a_dist_to_perfect
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn alle expliziten Perfect-Defekte 0 sind (äquivalent zu a_dist_to_perfect
+      == 0), sonst 0.
+    notes: ''
+    tags:
+    - status_feature
+  a_is_solved:
+    axis: A
+    layer: composite
+    status: observing
+    deps:
+    - a_color_global_inconsistency_defects
+    - a_color_fragmentation_defects
+    symmetry_class: invariant
+    value_type: int
+    description: 1, wenn alle globalen LIS/LDS-Farbordnungsdefekte und Farbfragmentierungsdefekte
+      pro Farbe 0 sind, sonst 0.
+    notes: ''
+    tags:
+    - status_feature
+  a_num_class_segments:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_seq_classes
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl zusammenhängender Klassensegmente in der kanonischen Sequenz.
+    notes: ''
+    tags: []
+  a_num_color_segments:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_segments
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl zusammenhängender Farbsegmente in der kanonischen Zustandssequenz.
+    notes: ''
+    tags: []
+  a_num_colors:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_seq_colors
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl eindeutiger Farben in der kanonischen Zustandssequenz.
+    notes: ''
+    tags: []
+  a_num_monotonic_segments:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_directions
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl kanonischer Farbsegmente mit Richtung 'up'/'down' oder trivial
+      'flat'.
+    notes: ''
+    tags: []
+  a_rank_displacement_sum:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_seq_colors
+    - a_seq_values
+    symmetry_class: invariant
+    value_type: int
+    description: Summe absoluter Positionsabweichungen relativ zur lexikografischen
+      Perfect-Zielordnung.
+    notes: Beobachtungs-/Analysefeature; nicht Bestandteil von a_dist_to_perfect.
+    tags: []
+  a_segment_classes:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_colors
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Klasse pro Farbsegment (int-Liste) auf Basis kanonischer Farbsegmente
+      – abgeleitet aus a_segment_colors + rules.
+    notes: ''
+    tags: []
+  a_segment_colors:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_segments
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Farbe pro Farbsegment (int-Liste) aus kanonischer Farbsegmentfolge.
+    notes: ''
+    tags: []
+  a_segment_directions:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_values
+    symmetry_class: equivariant_reverse
+    value_type: list[str]
+    description: 'Sortierrichtung pro kanonischem Farbsegment: ''up''|''down''|''mixed''|''flat''.'
+    notes: ''
+    tags: []
+  a_segment_inconsistencies:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_segment_values
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Liste der Summen der Unstetigkeiten pro kanonischem Farbsegment.
+    notes: ''
+    tags: []
+  a_segment_lengths:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_segments
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Liste der Längen kanonischer Farbsegmente.
+    notes: ''
+    tags: []
+  a_segment_values:
+    axis: A
+    layer: structure
+    status: observing
+    deps:
+    - a_color_segments
+    symmetry_class: equivariant_reverse
+    value_type: list[list[int]]
+    description: 'Werte pro kanonischem Farbsegment: Liste von int-Listen, in Segment-Reihenfolge.'
+    notes: ''
+    tags: []
+  a_seq_classes:
+    axis: A
+    layer: basis
+    status: observing
+    deps: []
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Klasse pro Token in der kanonischen Zustandssequenz (int-Liste).
+    notes: ''
+    tags: []
+  a_seq_colors:
+    axis: A
+    layer: basis
+    status: observing
+    deps: []
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Farben pro Token in seq (als int-Liste).
+    notes: ''
+    tags: []
+  a_seq_values:
+    axis: A
+    layer: basis
+    status: observing
+    deps: []
+    symmetry_class: equivariant_reverse
+    value_type: list[int]
+    description: Werte pro Token in seq (als int-Liste).
+    notes: ''
+    tags: []
+  e_max_block_size:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: int
+    description: Maximale Blockgröße (Token-Anzahl) innerhalb der kanonischen Move-History.
+    notes: ''
+    tags: []
+  e_max_single_distance:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_move_distances
+    symmetry_class: invariant
+    value_type: int
+    description: Maximale absolute Verschiebungsdistanz eines einzelnen kanonischen
+      Moves.
+    notes: ''
+    tags: []
+  e_move_work_units:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_move_distances
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Liste (m_move_distances[i] * m_blocksizes[i]) pro kanonischem Move.
+    notes: ''
+    tags: []
+  e_num_block_moves:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl kanonischer Moves mit Blockgröße > 1.
+    notes: ''
+    tags: []
+  e_num_moves:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl aller kanonischen Moves der Move-History.
+    notes: ''
+    tags: []
+  e_num_single_moves:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl kanonischer Moves mit Blockgröße == 1.
+    notes: ''
+    tags: []
+  e_total_deadhead_distance:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_destinations
+    - m_sources
+    symmetry_class: invariant
+    value_type: int
+    description: Summe der Leerfahrtdistanzen zwischen aufeinanderfolgenden kanonischen
+      Moves als abs(src_{i+1} - dst_i).
+    notes: ''
+    tags: []
+  e_total_distance:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_move_distances
+    symmetry_class: invariant
+    value_type: int
+    description: Summe aller absoluten Verschiebungsdistanzen über die kanonische
+      Move-History.
+    notes: ''
+    tags: []
+  e_total_tokens_moved:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: int
+    description: Summe der bewegten Token-Anzahlen über die kanonische Move-History
+      (Blocklängen aufsummiert).
+    notes: ''
+    tags: []
+  e_total_work:
+    axis: E
+    layer: structure
+    status: observing
+    deps:
+    - e_move_work_units
+    symmetry_class: invariant
+    value_type: int
+    description: Summe aus e_move_work_units über die kanonische Move-History (nur
+      Quantität, keine Wertung).
+    notes: ''
+    tags: []
+  m_blocksize_hist:
+    axis: M
+    layer: structure
+    internal_only: true
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: unclassified
+    value_type: dict[int, int]
+    description: Histogramm der Blockgrößen entlang der kanonischen Blockgrößenfolge.
+    notes: ''
+    tags: []
+  m_blocksize_variance:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: float
+    description: Varianz der Blockgrößen aus m_blocksizes.
+    notes: ''
+    tags: []
+  m_blocksizes:
+    axis: M
+    layer: basis
+    status: observing
+    deps: []
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Blocklänge pro Move.
+    notes: ''
+    tags: []
+  m_connection_break_quality:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_befores
+    - m_move_afters
+    symmetry_class: invariant
+    value_type: dict[str, object]
+    description: Qualität gebrochener gleichfarbiger Nachbarschaften aus kanonischen
+      BEFORE/AFTER-Folgen (terminal / append_phase / provisional).
+    notes: ''
+    tags: []
+  m_contact_moves:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_afters
+    - m_destinations
+    - m_blocksizes
+    - m_move_first_token_colors
+    symmetry_class: invariant
+    value_type: float
+    description: Anteil kanonischer Moves mit mindestens einseitigem gleichfarbigem
+      Kontakt des verschobenen Blocks im AFTER (single-contact; links oder rechts).
+    notes: ''
+    tags: []
+  m_destinations:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[int]
+    description: dst_idx pro Move aus der kanonischen Move-History (int-Liste).
+    notes: ''
+    tags: []
+  m_dir_balance:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_dirs
+    symmetry_class: antisymmetric
+    value_type: float
+    description: Gerichtetes Ungleichgewicht der beiden Richtungsmodi als (n(+1)-n(-1))/N.
+    notes: ''
+    tags: []
+  m_dir_changes:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_dirs
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl der Richtungswechsel entlang der gerichteten Move-Folge.
+    notes: ''
+    tags: []
+  m_direction_periodicity:
+    axis: M
+    layer: structure
+    status: excluded
+    deps:
+    - m_move_dirs
+    symmetry_class: invariant
+    value_type: dict[str, object]
+    description: Autokorrelation-basierte Periodizität der gerichteten Richtungsfolge
+      (Richtungsmodus, nicht Außenwelt-Richtung).
+    notes: ''
+    tags: []
+  m_direction_run_variance:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_direction
+    symmetry_class: invariant
+    value_type: float
+    description: Varianz der Runlängen aus m_repetition_run_lengths_direction.
+    notes: ''
+    tags: []
+  m_double_contact_moves:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_afters
+    - m_destinations
+    - m_blocksizes
+    - m_move_first_token_colors
+    symmetry_class: invariant
+    value_type: float
+    description: Anteil kanonischer Moves mit beidseitigem gleichfarbigem Kontakt
+      des verschobenen Blocks im AFTER (links UND rechts).
+    notes: ''
+    tags: []
+  m_longest_dir_run:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_direction
+    symmetry_class: invariant
+    value_type: int
+    description: Maximum der Richtungs-Runlängen aus m_repetition_run_lengths_direction.
+    notes: ''
+    tags: []
+  m_mean_blocksize:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: float
+    description: Durchschnittliche Blockgröße aus m_blocksizes.
+    notes: ''
+    tags: []
+  m_move_afters:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[list[tuple[int, ...]]]
+    description: after-Sequenz pro Move aus der kanonischen Move-History (als Liste)
+      – für Contact/Break-Analysen.
+    notes: ''
+    tags: []
+  m_move_befores:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[list[tuple[int, ...]]]
+    description: before-Sequenz pro Move aus der kanonischen Move-History (als Liste)
+      – für Nachbarschafts-/Break-Analysen.
+    notes: ''
+    tags: []
+  m_move_centers_before:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[float]
+    description: Zentrum des Move-Intervalls in BEFORE pro Move aus der kanonischen
+      Move-History.
+    notes: ''
+    tags: []
+  m_move_dirs:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_signed_disps
+    symmetry_class: antisymmetric
+    value_type: list[int]
+    description: Gerichtete Richtungsfolge pro Move im Zweizustandsraum {-1,1}, aus
+      m_move_signed_disps abgeleitet (keine Außenwelt-links/rechts-Semantik).
+    notes: ''
+    tags: []
+  m_move_distances:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_signed_disps
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Absolute Distanz pro Move, abgeleitet als abs(m_move_signed_disps).
+    notes: ''
+    tags: []
+  m_move_first_token_colors:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[int]
+    description: Farbe des ersten bewegten Tokens pro Move aus der kanonischen Move-History
+      (oder None).
+    notes: ''
+    tags: []
+  m_move_intervals_before:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[tuple[int, ...]]
+    description: Intervall (a,b) des bewegten Blocks in BEFORE pro Move aus der kanonischen
+      Move-History. a und b sind die Indizes des ersten bzw. letzten Elements des
+      Blocks.
+    notes: ''
+    tags: []
+  m_move_signed_disps:
+    axis: M
+    layer: basis
+    status: observing
+    deps: []
+    symmetry_class: antisymmetric
+    value_type: list[int]
+    description: Primäre gerichtete Verschiebung pro Move; deterministisch rekonstruiert
+      aus Move-Delta mit optionalem Pre-State-Mirror-Kontext.
+    notes: ''
+    tags: []
+  m_move_tokens_sets:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[set[int]]
+    description: Set der bewegten Token pro Move aus der kanonischen Move-History
+      (für Overlap/Reuse).
+    notes: ''
+    tags: []
+  m_net_displacement:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_signed_disps
+    - m_blocksizes
+    symmetry_class: antisymmetric
+    value_type: int
+    description: Gerichtete Netto-Tokenverschiebung als Summe von m_blocksizes[i]
+      * m_move_signed_disps[i] über die Move-History.
+    notes: ''
+    tags: []
+  m_repetition_rate_blocksize:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_blocksize
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Blockgrößenfolge als sum(m_repetition_run_lengths_blocksize)
+      / len(m_blocksizes); bei leerer Sequenz 0.0.
+    notes: ''
+    tags: []
+  m_repetition_rate_destination:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_destination
+    - m_destinations
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Ziel-Längen-Paarfolge (dst_idx,length) als sum(m_repetition_run_lengths_destination)
+      / len(seq) mit seq-Länge min(len(m_destinations),len(m_blocksizes)); bei leerer
+      Sequenz 0.0.
+    notes: ''
+    tags: []
+  m_repetition_rate_direction:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_direction
+    - m_move_dirs
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Richtungsfolge als sum(m_repetition_run_lengths_direction)
+      / len(m_move_dirs); bei leerer Sequenz 0.0.
+    notes: ''
+    tags: []
+  m_repetition_rate_distance:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_distance
+    - m_move_distances
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Distanzfolge als sum(m_repetition_run_lengths_distance)
+      / len(m_move_distances); bei leerer Sequenz 0.0.
+    notes: ''
+    tags: []
+  m_repetition_rate_source:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_source
+    - m_sources
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Quell-Längen-Paarfolge (src_idx,length) als sum(m_repetition_run_lengths_source)
+      / len(seq) mit seq-Länge min(len(m_sources),len(m_blocksizes)); bei leerer Sequenz
+      0.0.
+    notes: ''
+    tags: []
+  m_repetition_rate_token_use:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_token_use
+    - m_move_tokens_sets
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Token-Use-Repetitionsruns als sum(m_repetition_run_lengths_token_use)
+      / n_moves mit n_moves=len(m_move_tokens_sets); token_use basiert auf Übergangsflags
+      zwischen benachbarten Moves.
+    notes: ''
+    tags: []
+  m_repetition_rate_token_use_adjacent:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_repetition_run_lengths_token_use_adjacent
+    - m_move_afters
+    - m_destinations
+    - m_blocksizes
+    - m_move_tokens_sets
+    symmetry_class: invariant
+    value_type: float
+    description: Repetition-Rate der Token-Use-Adjacent-Repetitionsruns als sum(m_repetition_run_lengths_token_use_adjacent)
+      / n_moves mit n_moves=len(m_move_tokens_sets); token_use_adjacent basiert auf
+      Übergangsflags zwischen benachbarten Moves.
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_blocksize:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen (>=2) benachbarter Gleichheiten in der Blockgrößenfolge.
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_destination:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_destinations
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen (>=2) benachbarter Gleichheiten in der Ziel-Längen-Paarfolge
+      (dst_idx,length).
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_direction:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_dirs
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen (>=2) benachbarter Gleichheiten in der Richtungssequenz.
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_distance:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_distances
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen (>=2) benachbarter Gleichheiten in der Distanzsequenz.
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_source:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_sources
+    - m_blocksizes
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen (>=2) benachbarter Gleichheiten in der Quell-Längen-Paarfolge
+      (src_idx,length).
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_token_use:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_tokens_sets
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen in Move-Einheiten aus maximalen 1-Runs der token_use-Übergangsflags
+      (Token-Overlap je Move-Übergang); je 1-Run-Länge k wird als k+1 kodiert, 0-Runs
+      werden ausgeschlossen.
+    notes: ''
+    tags: []
+  m_repetition_run_lengths_token_use_adjacent:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_afters
+    - m_destinations
+    - m_blocksizes
+    - m_move_tokens_sets
+    symmetry_class: invariant
+    value_type: list[int]
+    description: Repetition-Runlängen in Move-Einheiten aus maximalen 1-Runs der token_use_adjacent-Übergangsflags
+      (Nutzung von Tokens, die an den zuvor verschobenen Block angrenzen); je 1-Run-Länge
+      k wird als k+1 kodiert, 0-Runs werden ausgeschlossen.
+    notes: ''
+    tags: []
+  m_sources:
+    axis: M
+    layer: basis
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: list[int]
+    description: src_idx pro Move aus der kanonischen Move-History (int-Liste).
+    notes: ''
+    tags: []
+  m_unique_tokens_touched:
+    axis: M
+    layer: structure
+    status: observing
+    deps:
+    - m_move_tokens_sets
+    symmetry_class: invariant
+    value_type: int
+    description: Anzahl unterschiedlicher Token, die in der kanonischen Move-History
+      mindestens einmal bewegt wurden.
+    notes: ''
+    tags: []
+  p_adjacency_preservation_to_P:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl direkter dichter Nachbarschaften state[i+1] == state[i] + 1
+      relativ zur Perfect-Permutation P=1..n.
+    notes: Deterministisches Perfect-Permutationsfeature; keine Policy-Semantik,
+      keine Approximation, keine zyklische Ende-zu-Anfang-Logik.
+    tags:
+    - perfect_permutation
+  p_adjacency_preservation_to_R:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl direkter dichter Nachbarschaften state[i+1] == state[i] - 1
+      relativ zur Perfect-Permutation R=n..1.
+    notes: Deterministisches Perfect-Permutationsfeature; keine Policy-Semantik,
+      keine Approximation, keine zyklische Ende-zu-Anfang-Logik.
+    tags:
+    - perfect_permutation
+  p_block_count_to_P:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl maximaler dichter steigender Bloecke relativ zur Perfect-Permutation
+      P=1..n.
+    notes: Deterministisches Perfect-Permutationsfeature; Einzelwerte zaehlen als Block,
+      wenn sie nicht Teil eines laengeren dichten Blocks sind.
+    tags:
+    - perfect_permutation
+  p_block_count_to_R:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl maximaler dichter fallender Bloecke relativ zur Perfect-Permutation
+      R=n..1.
+    notes: Deterministisches Perfect-Permutationsfeature; Einzelwerte zaehlen als Block,
+      wenn sie nicht Teil eines laengeren dichten Blocks sind.
+    tags:
+    - perfect_permutation
+  p_breakpoints_to_P:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl benachbarter Stellen, an denen state[i+1] != state[i] + 1
+      relativ zur Perfect-Permutation P=1..n.
+    notes: Deterministisches Perfect-Permutationsfeature; keine Policy-Semantik,
+      keine Approximation, keine zyklische Ende-zu-Anfang-Logik.
+    tags:
+    - perfect_permutation
+  p_breakpoints_to_R:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl benachbarter Stellen, an denen state[i+1] != state[i] - 1
+      relativ zur Perfect-Permutation R=n..1.
+    notes: Deterministisches Perfect-Permutationsfeature; keine Policy-Semantik,
+      keine Approximation, keine zyklische Ende-zu-Anfang-Logik.
+    tags:
+    - perfect_permutation
+  p_longest_decreasing_block:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Laenge des laengsten dichten fallenden Blocks in einer gueltigen
+      Perfect-Permutation.
+    notes: Deterministisches Perfect-Permutationsfeature; Block bedeutet dicht und
+      lokal perfekt in fallender Richtung.
+    tags:
+    - perfect_permutation
+  p_longest_decreasing_run:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Laenge des laengsten streng fallenden zusammenhaengenden Runs in
+      einer gueltigen Perfect-Permutation.
+    notes: Deterministisches Perfect-Permutationsfeature; Runs duerfen Wertluecken
+      enthalten, bleiben aber zusammenhaengende Teilsequenzen.
+    tags:
+    - perfect_permutation
+  p_longest_increasing_block:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Laenge des laengsten dichten steigenden Blocks in einer gueltigen
+      Perfect-Permutation.
+    notes: Deterministisches Perfect-Permutationsfeature; Block bedeutet dicht und
+      lokal perfekt in steigender Richtung.
+    tags:
+    - perfect_permutation
+  p_longest_increasing_run:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Laenge des laengsten streng steigenden zusammenhaengenden Runs in
+      einer gueltigen Perfect-Permutation.
+    notes: Deterministisches Perfect-Permutationsfeature; Runs duerfen Wertluecken
+      enthalten, bleiben aber zusammenhaengende Teilsequenzen.
+    tags:
+    - perfect_permutation
+  p_num_decreasing_runs:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl maximaler streng fallender zusammenhaengender Runs in einer
+      gueltigen Perfect-Permutation.
+    notes: Deterministisches Perfect-Permutationsfeature; Run ist relativ geordnet,
+      aber nicht zwingend dicht.
+    tags:
+    - perfect_permutation
+  p_num_increasing_runs:
+    axis: P
+    layer: structure
+    internal_only: true
+    status: observing
+    deps: []
+    symmetry_class: unclassified
+    value_type: int
+    description: Anzahl maximaler streng steigender zusammenhaengender Runs in einer
+      gueltigen Perfect-Permutation.
+    notes: Deterministisches Perfect-Permutationsfeature; Run ist relativ geordnet,
+      aber nicht zwingend dicht.
+    tags:
+    - perfect_permutation

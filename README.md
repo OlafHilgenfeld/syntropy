@@ -1,0 +1,40 @@
+# SYNTROPY
+
+SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Kartenpermutationen mit Blockzügen. Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
+
+## Forschungsfragen
+
+1. Wie viele Blockzüge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
+2. Lassen sich unterschiedliche Klassen von Lösungswegen anhand mehrdimensionaler Merkmale so gewichten, dass ihre Bewertungen statistisch gleichwertig sind?
+
+Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. Merkmalsmessungen unterscheiden Lösungswege mit demselben Endzustand. Die Frage nach statistisch gleichwertiger Bewertung bleibt offen. Tests belegen den dokumentierten Spiegelvertrag und die Referenzparität ausgewählter Optimierungen.
+
+[![Sechs Kartenpermutationen mit zwölf legalen Verbindungen, BFS-Distanzpaaren und Adjazenzmatrix](DOC/portfolio/A-zustandsraum/diagramme/zustandsgraph-n3-adjazenz.png)](DOC/portfolio/A-zustandsraum/README.md)
+
+## Fallstudien
+
+| Fallstudie | Beleg |
+| --- | --- |
+| [A · Zustandsraumanalyse](DOC/portfolio/A-zustandsraum/README.md) | BFS-Distanzen, strukturelle Signaturklassen und MCCF |
+| [B · Multidimensionale Featureanalyse](DOC/portfolio/B-featureanalyse/README.md) | Zehn Merkmale, unterschiedliche Lösungsprofile und der Auswertungsgraph |
+| [C · Spiegelinvarianz](DOC/portfolio/C-spiegelinvarianz/README.md) | Spiegeloperatoren, kanonischer Zustand und sichtbare Reihenfolge |
+| [D · Semantikerhaltende Optimierung](DOC/portfolio/D-optimierung/README.md) | NumPy-Zugbasis und Vergleiche mit der Referenz |
+| [E · Agentische Qualitätssicherung](DOC/portfolio/E-agentische-qs/README.md) | Anforderungen, positive und negative Tests sowie Review-Gates |
+
+## Interaktive Demonstration
+
+Die lokale M1-Anwendung zeigt die Zugmechanik in Rot, Orange, Grün und Blau. Einzelne Karten oder markierte Blöcke lassen sich mit der Maus verschieben. [Starten und bedienen](DOC/demo/m1/README.md)
+
+## Tests
+
+Mit Python **3.10.6** aus dem Stammverzeichnis ausführen.
+
+```sh
+python3.10 -m venv .venv-test
+source .venv-test/bin/activate
+python -m pip install -r requirements-test.txt
+python -m pip check
+QT_QPA_PLATFORM=offscreen python -m pytest -q -n auto
+```
+
+[Technische Snapshots](DOC/SNAPSHOTS/META/SNAPSHOT_INDEX.md) · [Copyright · All Rights Reserved](COPYRIGHT.md) · [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md)

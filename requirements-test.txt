@@ -1,0 +1,4 @@
+-r m1_desktop/requirements.txt
+-r requirements-research.txt
+pytest==7.1.3
+pytest-xdist==3.8.0
