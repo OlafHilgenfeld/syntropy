@@ -11,11 +11,11 @@ Das angestrebte Sortierergebnis ist wie folgt definiert:
 - die Sortierrichtungen innerhalb aller Cluster sind gleich (entweder alle auf- oder alle absteigend)
 - die Sortierrichtung der Cluster nach Farbwert gleicht der inneren Sortierrichtung der Cluster nach Kartenwert
 
-Beispiel: ♦7, ♦8, ♦10, ♥9, ♥10, ♤8, ♤B, ♤K, ♤A, ♧A
+Beispiel: ♦7, ♦8, ♦10, ♥9, ♥10, ♤8, ♤D, ♤K, ♤A, ♧A
 
 Aus den Bedingungen folgt, dass eine perfekte Sortierung nicht von ihrem Spiegelbild unterschieden wird. Beide Anordnungen sind gleichwertig.
 
-♧A, ♤A, ♤K, ♤B, ♤8, ♥10, ♥9, ♦10, ♦8, ♦7 ist also ebenfalls perfekt sortiert
+♧A, ♤A, ♤K, ♤D, ♤8, ♥10, ♥9, ♦10, ♦8, ♦7 ist also ebenfalls perfekt sortiert
 
 
 ## Forschungsfragen
