@@ -1,11 +1,11 @@
 # SYNTROPY
 
-SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Kartenpermutationen mit Blockzügen. Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
+SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Spielkarten durch Umstecken einer oder mehrerer benachbarter Karten (Blockzüge). Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
 
 ## Forschungsfragen
 
 1. Wie viele Blockzüge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
-2. Lassen sich unterschiedliche Klassen von Lösungswegen anhand mehrdimensionaler Merkmale so gewichten, dass ihre Bewertungen statistisch gleichwertig sind?
+2. Lassen sich unterschiedliche Klassen von Lösungswegen anhand mehrdimensionaler Merkmale so gewichten, dass ihre Bewertungen statistisch äquivalent sind?
 
 Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. Merkmalsmessungen unterscheiden Lösungswege mit demselben Endzustand. Die Frage nach statistisch gleichwertiger Bewertung bleibt offen. Tests belegen den dokumentierten Spiegelvertrag und die Referenzparität ausgewählter Optimierungen.
 
