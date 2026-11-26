@@ -1,6 +1,22 @@
 # SYNTROPY
 
-SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Spielkarten durch Umstecken einer oder mehrerer benachbarter Karten (Blockzüge). Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
+SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Spielkarten. Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
+
+## Geschichte und Ausgangslage
+
+Beim Sortieren von Spielkarten vor Beginn einer Skatrunde trat die Frage auf, wieviele Züge dafür maximal gebraucht werden. Ein Zug beschreibt dabei das Umstecken einer Karte oder auch mehrerer nebeneinander liegender Karten innerhalb der 10 Karten der Hand.
+Das angestrebte Sortierergebnis ist wie folgt definiert:
+- die Karten bilden genau ein Cluster pro Farbe
+- innerhalb dieser Cluster sind die Karten nach Wert sortiert
+- die Sortierrichtungen innerhalb aller Cluster sind gleich (entweder alle auf- oder alle absteigend)
+- die Sortierrichtung der Cluster nach Farbwert gleicht der inneren Sortierrichtung der Cluster nach Kartenwert
+
+Beispiel: ♦7, ♦8, ♦10, ♥9, ♥10, ♤8, ♤B, ♤K, ♤A, ♧A
+
+Aus den Bedingungen folgt, dass eine perfekte Sortierung nicht von ihrem Spiegelbild unterschieden wird. Beide Anordnungen sind gleichwertig.
+
+♧A, ♤A, ♤K, ♤B, ♤8, ♥10, ♥9, ♦10, ♦8, ♦7 ist also ebenfalls perfekt sortiert
+
 
 ## Forschungsfragen
 
