@@ -23,7 +23,7 @@ Aus den Bedingungen folgt, dass eine perfekte Sortierung nicht von ihrem Spiegel
 ## Forschungsfragen
 
 1. Wie viele Blockzüge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
-2. Lassen sich unterschiedliche Klassen von Lösungswegen anhand mehrdimensionaler Merkmale so gewichten, dass ihre Bewertungen statistisch äquivalent sind?
+2. Lassen sich unterschiedliche Arten von Lösungswegen durch die Gewichtung mehrerer Klassen von Merkmalen, so bewerten dass sie statistisch äquivalent sind?
 
 Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. Merkmalsmessungen unterscheiden Lösungswege mit demselben Endzustand. Die Frage nach statistisch gleichwertiger Bewertung bleibt offen. Tests belegen den dokumentierten Spiegelvertrag und die Referenzparität ausgewählter Optimierungen.
 
