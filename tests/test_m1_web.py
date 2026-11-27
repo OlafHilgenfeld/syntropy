@@ -50,13 +50,16 @@ def _assert_game_parity(browser_rules, monkeypatch, games):
     draws = iter(())
     monkeypatch.setattr(m1, "generate_state", lambda seed, config: _position(next(draws)))
     actual = browser_rules(games=games)["games"]
+    controller = m1.GameController(seed_source=lambda: 0)
     for case, results in zip(games, actual, strict=True):
         draws = iter(case["draws"])
-        controller = m1.GameController(seed_source=lambda: 0)
+        # A restart resets the game while reusing the Python feature registry.
+        if case["commands"][0] is not None:
+            controller = m1.GameController(seed_source=lambda: 0)
         first = previous = None
         for command, result in zip(case["commands"], results, strict=True):
             if command is None:
-                previous = controller.current_view()
+                previous = controller.current_view() if first is not None else None
                 first = controller.new_game()
                 expected = first
             else:
