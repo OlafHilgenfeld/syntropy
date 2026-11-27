@@ -2,6 +2,8 @@
 
 SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Spielkarten. Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
 
+> **[▶ M1 im Browser spielen](https://olafhilgenfeld.github.io/syntropy/)** · verfügbar nach Freigabe und Veröffentlichung über GitHub Pages
+
 ## Geschichte und Ausgangslage
 
 Beim Sortieren von Spielkarten vor Beginn einer Skatrunde trat die Frage auf, wieviele Züge dafür maximal gebraucht werden. Ein Zug beschreibt dabei das Umstecken einer Karte oder auch mehrerer nebeneinander liegender Karten innerhalb der 10 Karten der Hand.
@@ -38,6 +40,8 @@ Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. M
 | [E · Agentische Qualitätssicherung](DOC/portfolio/E-agentische-qs/README.md) | Anforderungen, positive und negative Tests sowie Review-Gates |
 
 ## Interaktive Demonstration
+
+Die [M1-Web-Demo](DOC/demo/m1/web.md) läuft ohne Installation im Browser und unterstützt Maus, Touch und Tastatur.
 
 Die lokale M1-Anwendung zeigt die Zugmechanik in Rot, Orange, Grün und Blau. Einzelne Karten oder markierte Blöcke lassen sich mit der Maus verschieben. [Starten und bedienen](DOC/demo/m1/README.md)
 
