@@ -1,10 +1,7 @@
 # A · Zustandsraumanalyse
 
-**Frage.** Wie viele Blockzüge braucht eine Permutation bis zum Ziel, und welche Struktur zeigt der Zustandsraum?
-
-**Vorgehen.** Ein Blockzug versetzt eine zusammenhängende Kartenfolge an eine andere Stelle und erhält ihre innere Reihenfolge. Jeder RealState ordnet `n` verschiedene Ränge an. Perfect **P** ist die aufsteigende und Reverse **R** die absteigende Folge. Breitensuche ab beiden Referenzen liefert die minimalen Zugdistanzen `(dP,dR)`. Die Züge sind umkehrbar.
-
-**Ergebnis.** Bei drei Karten verbinden zwölf eindeutige Kanten sechs Permutationen. Vier davon liegen bei `(1,1)`. Bei vier Karten gibt es 24 Permutationen und 120 eindeutige Kanten. Eine **strukturelle Signaturklasse** fasst Zustände mit demselben Distanzpaar, demselben Distanzpaar ihrer Umkehrung und denselben Nachbarschaftsmerkmalen zusammen. Eine Koordinate kann mehrere Zustände und mehrere Signaturklassen enthalten. Bei sechs Karten liegen 16 Klassen auf 14 Koordinaten.
+Die Frage nach dem Zusammenhang verschiedener Permutationen und die Vermutung, das dieser bei steigendem `n` zunehmend komplex wird, hat zu einer systematischen Analyse des Zustandsraumes geführt.
+Vordegründig war die Frage, wie viele Züge `R` von `P` entfernt liegt, und ob es Zustände gibt, die noch weiter entfernt liegen. Zunächst wurden beispielhafte Betrachtungen für kleine `n` durchgeführt.
 
 ## Vollständige Zustandsgraphen
 
@@ -14,20 +11,32 @@ Jeder Knoten ist eine einzelne Permutation. In den symmetrischen Adjazenzmatrize
 
 [![n=4 mit 24 Permutationen, 120 Kanten und Adjazenzmatrix](diagramme/zustandsgraph-n4-spiegelanordnung-polfarben.png)](diagramme/zustandsgraph-n4-spiegelanordnung-polfarben.png)
 
-Bei n=4 sind die beiden mittleren Spalten innerhalb vorgegebener Hälften bestmöglich spiegelnd angeordnet. [Vergleich der legalen Kanten](belege.md#spiegelanordnung-bei-vier-karten)
+Aus der Abbildung des vollständigen Zustandsgraphen für n=3 lässt sich ersehen, das `P` in einem Zug in 4 verschiedene Zustände überführt werden kann. Jeder dieser 4 kann nun in einem Zug zurück zu `P` oder weiter zu `R` wechseln. Darüber hinaus können noch 2 der verbleibenden 3 direkt erreicht werden. Es existieren hier also 3 Rollen mit unterschiedlichen Distanzkoordinaten `(dP, dR)`
+Damit ergeben sich für `P` `(0,2)`, für `R` `(2,0)` und für die dritte Rolle `(1,1)`.
+Die Rollen `(0,2)` und `(2,0)` enthalten naturgemäß je genau einen Zustand. Entscheidend ist hier die Erkenntnis, dass in der Rolle `(1,1)` mehrere Zustände zusammenfallen.
+
+- **Untersuchte Fragestellungen**:
+	- Auf wieviele Rollen lässt sich der Zustandsraum für ein gegebenes `n` reduzieren?
+	- Wie verlässlich lässt sich die Rolle eines Zustandes aus dem Zustand selbst ableiten?
+
+- **Implementierte Lösungsansätze**:
+	- Die BFS-Läufe lieferten für jeden Zustand das Distanzpaar `(dP,dR)`. Nun wird für jeden Zustand bestimmt, ob Züge existieren, die `dP` und `dR` jeweils verringern, vergrößern oder beibehalten. Diese Information wird in 6 Flags gespeichert und bildet zusammen mit dem Distanzpaar die Rollen-Signatur eines Zustandes.
+	- Der Rollen-Graph gruppiert die Zustände nach ihren Signaturen. [Kompressionsdaten](../../analysis_exports/role_coordinate_compression_summary.csv)
+
+**Ergebnis.** Bei drei Karten verbinden zwölf eindeutige Kanten sechs Permutationen. Vier davon liegen bei `(1,1)`. Bei vier Karten gibt es 24 Permutationen und 120 eindeutige Kanten. Eine **strukturelle Signaturklasse** fasst Zustände mit demselben Distanzpaar, demselben Distanzpaar ihrer Umkehrung und denselben Nachbarschaftsmerkmalen zusammen. Eine Koordinate kann mehrere Zustände und mehrere Signaturklassen enthalten. Bei sechs Karten liegen 16 Klassen auf 14 Koordinaten.
 
 ## Koordinatengraphen
 
-Jeder Knoten steht für eine strukturelle Signaturklasse. Seine Zahl zählt ihre Zustände. Kanten bündeln Blockzüge zwischen Klassen. Die Koordinaten stehen in der [Datentabelle](koordinaten.md).
+Jeder Knoten steht für eine strukturelle Signaturklasse. Seine Zahl zählt ihre Zustände. Kanten bündeln Züge zwischen Klassen.
 
-| Ohne Heatmap | Mit MCCF-Heatmap |
-| --- | --- |
-| [n=3](diagramme/koordinaten-n3.png) · [n=4](diagramme/koordinaten-n4.png) · [n=5](diagramme/koordinaten-n5.png) · [n=8](diagramme/koordinaten-n8.png) | [n=6](diagramme/koordinaten-n6-mccf.png) · [n=10](diagramme/koordinaten-n10-mccf.png) |
+---interaktiver Zustandsgraph---
 
-Die Heatmap hinterlegt denselben Koordinatengraphen mit einem Aggregat der **Most Common Coordinate Fraction**. Die Distanzpaare stammen aus der BFS. Identische Vektoren aus zwölf P-Features bilden P-Signaturen. Die MCCF einer P-Signatur ist der Anteil ihres häufigsten Distanzpaars. Die Farbe einer Koordinate zeigt das nach lokalen Zustandszahlen gewichtete Mittel der dort vertretenen Signatur-MCCFs. Niedrige Werte kommen auch vor dem jeweils maximalen Abstand zu P und R vor. [Berechnung und Bildlesart](belege.md#mccf)
+**Direkte Vorhersagbarkeit aus einer Permutation**:
+- **P-Features**: Um die Frage zu klären, wie gut aus der Anordnung eines Zustandes `(dP,dR)` geschätzt werden kann, wurden zwölf Permutationsmerkmale implementiert. Diese messen Breakpoints, erhaltene Nachbarschaften, dichte Blöcke und monotone Runs. [P-Features](../../features/p_features.py)
+- **MCCF**: Die *Most Common Coordinate Fraction* ist bei festem `n` der Anteil des häufigsten exakten Distanzpaars unter Zuständen mit derselben P-Feature-Signatur. Werte unter eins belegen Mehrdeutigkeit der Signatur. Dieser Wert ist den Zustandsgraphen als Heatmap hinterlegbar. Interessant ist hierbei, dass niedrige Werte auch vor dem jeweils maximalen Abstand zu `P` und `R` vorkommen. [Berechnung und Bildlesart](belege.md#mccf)
 
 ## Wachstum
 
 Das [Bestandsdiagramm BFS State-Space Growth by N – RealState](diagramme/bfs-wachstum-realstate.png) zeigt legale Zugparameter pro Zustand, erreichte Zustände und Zustände der äußersten BFS-Schale. Deren Zahl bleibt bei `n=1…4` bei eins. Sie steigt danach mit unterschiedlich großen Sprüngen, etwa von 2.836 bei acht auf 114.327 bei neun Karten. Das ist eine Beobachtung in der gemessenen Reihe. [Messwerte und Reproduktion](belege.md#wachstum)
 
-**Grenzen.** Aggregierte Kanten allein geben einzelne Zustände und ihre Pfade nicht vollständig wieder. Eine Signatur-MCCF von eins beschreibt Eindeutigkeit innerhalb der untersuchten Daten. [Ausführbarer Kleinversuch](belege.md#kleinversuch-mit-vier-rängen)
+**Grenzen.** Aggregierte Kanten allein geben einzelne Zustände und ihre Pfade nicht vollständig wieder. Eine Signatur-MCCF von eins beschreibt Eindeutigkeit innerhalb der untersuchten Daten.
