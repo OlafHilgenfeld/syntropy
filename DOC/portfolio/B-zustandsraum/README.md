@@ -37,6 +37,7 @@ Jeder Knoten steht für eine strukturelle Signaturklasse. Seine Zahl zählt ihre
 
 ## Wachstum
 
-Das [Bestandsdiagramm BFS State-Space Growth by N – RealState](diagramme/bfs-wachstum-canonicalstate.png) zeigt legale Zugparameter pro Zustand, erreichte Zustände und Zustände der äußersten BFS-Schale. Deren Zahl bleibt bei `n=1…4` bei eins. Sie steigt danach mit unterschiedlich großen Sprüngen, etwa von 2.836 bei acht auf 114.327 bei neun Karten. Das ist eine Beobachtung in der gemessenen Reihe. [Messwerte und Reproduktion](belege.md#wachstum)
+Das [Bestandsdiagramm BFS State-Space Growth by N – RealState](diagramme/bfs-wachstum-realstate.png) zeigt legale Zugparameter pro Zustand, erreichte Zustände und Zustände der äußersten BFS-Schale. Das sind alle Zustände mit maximalem Abstand zu `P`. Deren Zahl bleibt bei `n=1…4` bei eins. Sie steigt danach mit unterschiedlich großen Sprüngen, etwa von 2.836 bei acht auf 114.327 bei neun Karten. Das ist eine Beobachtung in der gemessenen Reihe. Das [Bestandsdiagramm BFS State-Space Growth by N – CanonicalState](diagramme/bfs-wachstum-canonicalstate.png) zeigt erreichte Zustände und Zustände mit maximalem Abstand zu `P` und `R`. Die Zustandsgraphen zählen RealStates. Das sind also die CanonicalStates und ihre Spiegelbilder. Daher sind die Zahlen dort doppelt so groß.
+[Messwerte und Reproduktion](belege.md#wachstum)
 
 **Grenzen:** Aggregierte Kanten allein geben einzelne Zustände und ihre Pfade nicht vollständig wieder. Eine Signatur-MCCF von eins beschreibt Eindeutigkeit innerhalb der untersuchten Daten.
