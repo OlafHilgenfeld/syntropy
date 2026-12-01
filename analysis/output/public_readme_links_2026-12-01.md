@@ -11,10 +11,10 @@
 - Grün · Alle acht READMEs geprüft. 43 Repository-Verweise, darunter sieben mit Abschnittsanker, und zwei lokale HTTP-Verweise waren erreichbar. Beide Browserziele lieferten HTTP 200. Der Graphserver lieferte zusätzlich die zwölf Rollen-Exporte und die Heatmap-Daten.
 - Grün · `pytest -q -n auto` mit Python 3.10.6 und `QT_QPA_PLATFORM=offscreen`. 222 bestanden, 21 übersprungen. Die Tests gaben Abhängigkeitswarnungen von Matplotlib und Pyparsing aus.
 - Grün · Beide Diagrammgeneratoren liefen mit einem temporären Ausgabeziel. `git diff --check` war ohne Befund.
+- Grün · Nach Freigabe wurden sechs Snapshot-Linkpfade aktualisiert. Alle sechs Ziele und die drei Abschnittsanker wurden geprüft. Der Dateivergleich bestätigt ausschließlich Pfadänderungen in den Snapshots.
 - Benchmark entfällt.
 
 ## Entscheidungen und offene Punkte
 
 - Die zuvor aus der Portfolioübersicht entfernte Optimierungsstudie behält ihren Ordner `D-optimierung`.
-- Sechs Verweise in geschützten Snapshots zeigen auf frühere Ordnernamen. Die Projektregeln verlangen für die Änderung dieser Verweise eine ausdrückliche Freigabe.
 - Für die Browser-Demos wurden die vorhandenen lokalen Vorschauen geprüft. Die Links setzen den jeweiligen lokalen Server voraus.

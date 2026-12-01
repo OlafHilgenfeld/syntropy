@@ -47,7 +47,7 @@ Abgrenzung:
 Dieser Snapshot aendert keine Move-Semantik, keine Solved-A-Features, keine A-Feature-Definitionen, keine bestehenden A/M/E-Achsensemantiken und keine bestehenden Policies.
 
 Folgearbeit:
-Der [P-Feature-Code](../../../../features/p_features.py) und das [Register](../../../../features/feature_register.yaml) enthalten den implementierten Satz. Der [n=4-Versuch](../../../portfolio/A-zustandsraum/belege.md#kleinversuch-mit-vier-rängen) prüft Merkmalsvektoren gegen BFS-Distanzpaare. Die ausgewiesene Messung gilt für alle 24 Permutationen von vier Rängen.
+Der [P-Feature-Code](../../../../features/p_features.py) und das [Register](../../../../features/feature_register.yaml) enthalten den implementierten Satz. Der [n=4-Versuch](../../../portfolio/B-zustandsraum/belege.md#kleinversuch-mit-vier-rängen) prüft Merkmalsvektoren gegen BFS-Distanzpaare. Die ausgewiesene Messung gilt für alle 24 Permutationen von vier Rängen.
 
 ABLAGEPFAD:
 SNAPSHOTS/SYSTEM/10_architecture/

@@ -261,7 +261,7 @@ Role-/Coordinate-Kompressionsdaten.
 ## Kleines Referenzbeispiel
 
 „Rolle“ bezeichnet hier eine strukturelle Signaturklasse (technisch `role_id`).
-Der [Kleinversuch der Zustandsraumanalyse](../portfolio/A-zustandsraum/belege.md#kleinversuch-mit-vier-rängen) erzeugt und
+Der [Kleinversuch der Zustandsraumanalyse](../portfolio/B-zustandsraum/belege.md#kleinversuch-mit-vier-rängen) erzeugt und
 prüft den vorhandenen [n=4-Graphen](../../analysis_exports/realstate_role_graph_direct_n4.json).
 Der Direktgraph ist die Eingabe für den [Kompressionsreport](../../analysis/role_coordinate_compression_report.py),
 der die in diesem Schema beschriebenen Berichte erzeugt. CSV, Plots und Berichte
