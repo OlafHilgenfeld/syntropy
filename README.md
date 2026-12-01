@@ -43,11 +43,11 @@ Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. M
 
 Die [M1-Web-Demo](DOC/demo/m1/web.md) läuft ohne Installation im Browser und unterstützt Maus, Touch und Tastatur.
 
-**SOLVED** · Jede Farbe bildet einen sortierten Block. Die Pik-Karten stehen absteigend.
+**SOLVED** · Die Farbblöcke stehen in der Reihenfolge Pik, Herz, Karo, Kreuz. Ihre Sortierrichtung wechselt zwischen absteigend und aufsteigend.
 
-![SOLVED im M1-Browser mit zehn Karten und absteigendem Pik-Block](DOC/demo/m1/m1-solved.png)
+![SOLVED mit zehn Karten: Pik 7 5 2, Herz 1 6, Karo 8 6 2, Kreuz 3 8](DOC/demo/m1/m1-solved.png)
 
-**PERFECT** · Dieselben zehn Karten stehen nach Farbe und innerhalb jeder Farbe aufsteigend.
+**PERFECT** · Die zehn Karten sind nach Farbe und innerhalb jeder Farbe aufsteigend sortiert.
 
 ![PERFECT im M1-Browser mit zehn aufsteigend nach Farbe und Wert sortierten Karten](DOC/demo/m1/m1-perfect.png)
 
