@@ -1,8 +1,17 @@
 # B · Multidimensionale Featureanalyse
 
-**Frage.** Lassen sich unterschiedliche Lösungswegklassen durch Gewichte statistisch gleichwertig bewerten? Diese Forschungsfrage ist offen.
+Es existieren beliebig viele Wege, die Kartenreihenfolge in eine der beiden perfekten Sortierungen, `P` und `R`, zu überführen. Diese Wege können anhand verschiedener Merkmale differenziert werden.
 
-**Vorgehen.** A misst Anordnung und Zustand, E den Aufwand und M Zugmuster. Das vollständige technische Register dokumentiert alle implementierten Merkmale. [Register und Implementierung](../../FEATURE_REGISTER.md)
+**Frage:**
+- Lassen sich unterschiedliche Lösungswegklassen durch Gewichte statistisch gleichwertig bewerten? Diese Forschungsfrage ist offen.
+
+**Vorgehen:**
+- Relevante Eigenschaften (Features) der Domäne wurden messbar implementiert
+
+**Featureklassen A (Arrangement), E (Efficiency), M (Movement)**:
+- A-Features messen Zustandsstruktur, E-Features den Zugaufwand und M-Features messen Bewegungsmuster im Zugverlauf. Geplant ist ein mehrdimensionales Scoring.
+
+Beispiele:
 
 | Achse | Feature | Bedeutung |
 | --- | --- | --- |
@@ -16,6 +25,24 @@
 | M | `m_dir_changes` | Zahl der Richtungswechsel zwischen aufeinanderfolgenden Zügen |
 | M | `m_repetition_rate_token_use` | Anteil der Züge in Wiederholungsfolgen mit überlappenden Kartenmengen benachbarter Züge |
 | M | `m_unique_tokens_touched` | Zahl verschiedener insgesamt bewegter Karten |
+
+**Architekturanforderungen**:
+- **einfache Erweiterbarkeit**: Jedes neue Feature ergänzt eine Python-Berechnung und einen YAML-Eintrag mit derselben ID und expliziten Abhängigkeiten. [Feature-Register](../../features/feature_register.yaml)
+- **Testläufe mit Feature-Pushern**: Diagnostische Policies minimieren oder maximieren ausgewählte Features über legale Folgezustände und sind für Batchläufe separat auswählbar.
+- **Laufzeitproblematik:** Batch-Läufe mit mehreren Policies über signifikante Mengen von Ausgangszuständen erfordern effiziente Feature-Berechnung. Aufgrund der Abhängigkeiten vieler komplexer Features von wenigen einfachen Features, ist unnötige Redundanz für teils erhebliche Laufzeiten verantwortlich. Auch ist die Erzeugung der Folgezüge stark optimierbar. Der sog. FastPath nutzt eine vorberechnete Matrix, um die Folgezustände zu erzeugen. NumPy bündelt einen Teil der Bewertung, und der Feature-Cache vermeidet doppelte Teilberechnungen innerhalb einer Auswertung. [FastPath](../../policies/fast_numpy/move_basis.py)
+
+**Implementierte Lösung mittels DAG und Cache**
+- **Layers**: Jedes Feature gehört einem Layer an, der sie in Rohgrößen (`basis`), Ableitungen zu Mustern oder Defekten (`structure`) und gebündelte Kennzahlen (`composite`) unterteilt. [Layer-Snapshot](../../DOC/SNAPSHOTS/SYSTEM/10_architecture/SNAPSHOT-FEATURE-LAYER-KOMPETENZEN-GUIDERAIL-001.md)
+- **weitere wesentliche Bestandteile:** Die Registry prüft Abhängigkeiten, Zyklen und Layer-Regeln. Die Engine wertet den angeforderten Teilgraphen topologisch aus und speichert Zwischenwerte im `FeatureContext` der jeweiligen Auswertung.
+
+**Absicherung durch Tests**
+- **insbesondere Mirror-Invarianz**: Tests vergleichen Zustände und ganze Zugverläufe mit ihren Spiegelbildern, unter anderem für die Distanz-Features auf kanonischer Eingabe. [Mirror-Tests](../../tests/test_feature_mirror_properties.py)
+- **Symmetrieklassen**: Verschiedene Klassen von Features zeigen unterschiedliches Verhalten bei Spiegelung. Die Korrektheit dieses Verhaltens wird ebenfalls durch Tests abgesichert. Die meisten Features haben flache Listen als Datentyp. Folgende Transformationen wurden unter Spiegelung beobachtet:
+  - `invariant` –  keine Veränderung
+  - `antisymmetric` – Vorzeichenumkehrung bei gleicher Reihenfolge
+  - `equivariant_reverse` – die Reihenfolge kehrt sich um
+  - `equivariant_sign_reverse` – Reihenfolge und Vorzeichen kehren sich um
+
 
 **Auswertung.** Die Feature-Engine liest deklarierte Abhängigkeiten aus dem Register, prüft den Graphen auf Zyklen und wertet die benötigten Knoten topologisch aus. Zwischenergebnisse im Auswertungskontext werden gemeinsam genutzt. [Reales Sechs-Knoten-Beispiel und Testbefehle](belege.md#sechs-knoten-im-auswertungsgraphen)
 
