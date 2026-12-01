@@ -43,6 +43,14 @@ Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. M
 
 Die [M1-Web-Demo](DOC/demo/m1/web.md) läuft ohne Installation im Browser und unterstützt Maus, Touch und Tastatur.
 
+**SOLVED** · Jede Farbe bildet einen sortierten Block. Die Pik-Karten stehen absteigend.
+
+![SOLVED im M1-Browser mit zehn Karten und absteigendem Pik-Block](DOC/demo/m1/m1-solved.png)
+
+**PERFECT** · Dieselben zehn Karten stehen nach Farbe und innerhalb jeder Farbe aufsteigend.
+
+![PERFECT im M1-Browser mit zehn aufsteigend nach Farbe und Wert sortierten Karten](DOC/demo/m1/m1-perfect.png)
+
 Die lokale M1-Anwendung zeigt die Zugmechanik in Rot, Orange, Grün und Blau. Einzelne Karten oder markierte Blöcke lassen sich mit der Maus verschieben. [Starten und bedienen](DOC/demo/m1/README.md)
 
 ## Tests
