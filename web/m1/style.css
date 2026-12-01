@@ -4,6 +4,8 @@
   color: #eef4fa;
   background: #111721;
   --accent: #78caff;
+  --accent-light: #e4effa;
+  --on-accent: #111721;
   --muted: #becbda;
 }
 
@@ -36,8 +38,15 @@ button:focus-visible, summary:focus-visible { outline: 2px solid #fff; outline-o
 
 #progress { align-items: baseline; display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin: 0; }
 #status { color: var(--accent); font-size: .9rem; letter-spacing: .09em; }
+#status:is([data-status="SOLVED"], [data-status="PERFECT"]) {
+  background: var(--status-highlight, var(--accent));
+  border-radius: .375rem;
+  color: var(--on-accent);
+  padding: .15rem .5rem;
+}
+#status[data-status="PERFECT"] { --status-highlight: var(--accent-light); }
 #moves { color: var(--muted); font-variant-numeric: tabular-nums; }
-.restart { background: #e4effa; border: 0; border-radius: .5rem; color: #111721; cursor: pointer; font-weight: 700; min-height: 44px; padding: .5rem .85rem; }
+.restart { background: var(--accent-light); border: 0; border-radius: .5rem; color: var(--on-accent); cursor: pointer; font-weight: 700; min-height: 44px; padding: .5rem .85rem; }
 
 .board {
   --card-gap: clamp(3px, 1.3vw, 12px);

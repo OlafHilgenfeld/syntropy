@@ -9,35 +9,7 @@ from features import ALL_FEATURES, FeatureContext, FeatureEngine, FeatureRegistr
 from policies import PolicyContext, RandomPolicy
 
 
-REPETITION_FEATURES = [
-    "m_repetition_run_lengths_blocksize",
-    "m_repetition_rate_blocksize",
-    "m_repetition_run_lengths_direction",
-    "m_repetition_rate_direction",
-    "m_repetition_run_lengths_distance",
-    "m_repetition_rate_distance",
-    "m_repetition_run_lengths_token_use",
-    "m_repetition_rate_token_use",
-    "m_repetition_run_lengths_token_use_adjacent",
-    "m_repetition_rate_token_use_adjacent",
-    "m_repetition_run_lengths_destination",
-    "m_repetition_rate_destination",
-    "m_repetition_run_lengths_source",
-    "m_repetition_rate_source",
-]
-
-MIRROR_INVARIANT_REPETITION_FEATURES = [
-    "m_repetition_run_lengths_blocksize",
-    "m_repetition_rate_blocksize",
-    "m_repetition_run_lengths_direction",
-    "m_repetition_rate_direction",
-    "m_repetition_run_lengths_distance",
-    "m_repetition_rate_distance",
-    "m_repetition_run_lengths_token_use",
-    "m_repetition_rate_token_use",
-    "m_repetition_run_lengths_token_use_adjacent",
-    "m_repetition_rate_token_use_adjacent",
-]
+REPETITION_FEATURES = ["m_repetition_run_lengths_token_use", "m_repetition_rate_token_use"]
 
 
 def _feature_context() -> FeatureContext:
@@ -96,31 +68,6 @@ def _mirror_state_with_history(state: GameState) -> GameState:
     return mirrored
 
 
-def _repetition_run_lengths(values: list[object]) -> list[int]:
-    """Return run lengths >=2 for one sequence under adjacent-equality definition."""
-    if not values:
-        return []
-    out: list[int] = []
-    run_length = 1
-    for i in range(1, len(values)):
-        if values[i] == values[i - 1]:
-            run_length += 1
-        else:
-            if run_length >= 2:
-                out.append(int(run_length))
-            run_length = 1
-    if run_length >= 2:
-        out.append(int(run_length))
-    return out
-
-
-def _repetition_rate(values: list[object]) -> float:
-    """Return repetition-rate as sum(run_lengths(values)) divided by len(values)."""
-    if not values:
-        return 0.0
-    return float(sum(_repetition_run_lengths(values)) / len(values))
-
-
 def _transition_one_runs_as_move_runs(flags: list[int]) -> list[int]:
     """Return move-run lengths from maximal 1-runs in one transition flag sequence."""
     out: list[int] = []
@@ -137,71 +84,26 @@ def _transition_one_runs_as_move_runs(flags: list[int]) -> list[int]:
 
 
 def test_m_repetition_features_follow_explicit_sequence_definitions() -> None:
-    """Validate repetition family values against explicit sequence formulas."""
+    """Check token-use repetition against the overlap of successive moves."""
     ctx = _feature_context()
     state = _state_with_history(seed=141, steps=9)
 
-    blocksizes = [int(x) for x in ctx.resolve(state, "m_blocksizes")]
-    dirs = [int(x) for x in ctx.resolve(state, "m_move_dirs")]
-    dists = [int(x) for x in ctx.resolve(state, "m_move_distances")]
-    sources = [int(x) for x in ctx.resolve(state, "m_sources")]
-    destinations = [int(x) for x in ctx.resolve(state, "m_destinations")]
     token_sets = [set(entry) for entry in ctx.resolve(state, "m_move_tokens_sets")]
-    afters = ctx.resolve(state, "m_move_afters")
-
     token_use = [1 if (token_sets[i - 1] & token_sets[i]) else 0 for i in range(1, len(token_sets))]
-    token_use_adjacent: list[int] = []
-    n = min(len(afters), len(destinations), len(blocksizes), len(token_sets))
-    for i in range(1, n):
-        prev_after = afters[i - 1]
-        prev_dst = int(destinations[i - 1])
-        prev_size = int(blocksizes[i - 1])
-        neighbors = set()
-        left_idx = prev_dst - 1
-        right_idx = prev_dst + prev_size
-        if left_idx >= 0:
-            neighbors.add(prev_after[left_idx])
-        if right_idx < len(prev_after):
-            neighbors.add(prev_after[right_idx])
-        token_use_adjacent.append(1 if (neighbors & token_sets[i]) else 0)
-
-    assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_blocksize")] == _repetition_run_lengths(blocksizes)
-    assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_blocksize")), _repetition_rate(blocksizes), rel_tol=1e-9, abs_tol=1e-9)
-
-    assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_direction")] == _repetition_run_lengths(dirs)
-    assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_direction")), _repetition_rate(dirs), rel_tol=1e-9, abs_tol=1e-9)
-
-    assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_distance")] == _repetition_run_lengths(dists)
-    assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_distance")), _repetition_rate(dists), rel_tol=1e-9, abs_tol=1e-9)
-
     expected_token_use_runs = _transition_one_runs_as_move_runs(token_use)
     expected_token_use_rate = float(sum(expected_token_use_runs) / len(token_sets)) if token_sets else 0.0
     assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_token_use")] == expected_token_use_runs
     assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_token_use")), expected_token_use_rate, rel_tol=1e-9, abs_tol=1e-9)
 
-    expected_token_use_adjacent_runs = _transition_one_runs_as_move_runs(token_use_adjacent)
-    expected_token_use_adjacent_rate = float(sum(expected_token_use_adjacent_runs) / len(token_sets)) if token_sets else 0.0
-    assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_token_use_adjacent")] == expected_token_use_adjacent_runs
-    assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_token_use_adjacent")), expected_token_use_adjacent_rate, rel_tol=1e-9, abs_tol=1e-9)
-
-    destination_pairs = [(destinations[i], blocksizes[i]) for i in range(min(len(destinations), len(blocksizes)))]
-    source_pairs = [(sources[i], blocksizes[i]) for i in range(min(len(sources), len(blocksizes)))]
-    assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_destination")] == _repetition_run_lengths(destination_pairs)
-    assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_destination")), _repetition_rate(destination_pairs), rel_tol=1e-9, abs_tol=1e-9)
-
-    assert [int(x) for x in ctx.resolve(state, "m_repetition_run_lengths_source")] == _repetition_run_lengths(source_pairs)
-    assert math.isclose(float(ctx.resolve(state, "m_repetition_rate_source")), _repetition_rate(source_pairs), rel_tol=1e-9, abs_tol=1e-9)
-
-
 def test_m_repetition_features_are_mirror_invariant() -> None:
-    """Validate repetition family remains invariant under global mirroring."""
+    """Check that token-use repetition is invariant under global mirroring."""
     engine = _feature_engine()
     state = _state_with_history(seed=143, steps=9)
     mirrored = _mirror_state_with_history(state)
-    left = engine.eval_many(state, MIRROR_INVARIANT_REPETITION_FEATURES)
-    right = engine.eval_many(mirrored, MIRROR_INVARIANT_REPETITION_FEATURES)
+    left = engine.eval_many(state, REPETITION_FEATURES)
+    right = engine.eval_many(mirrored, REPETITION_FEATURES)
 
-    for feature_id in MIRROR_INVARIANT_REPETITION_FEATURES:
+    for feature_id in REPETITION_FEATURES:
         value_left = left[feature_id]
         value_right = right[feature_id]
         if isinstance(value_left, list):
@@ -211,35 +113,12 @@ def test_m_repetition_features_are_mirror_invariant() -> None:
 
 
 def test_m_repetition_register_dependencies_are_consistent() -> None:
-    """Validate repetition family dependencies and layers in canonical register metadata."""
+    """Check token-use repetition dependencies and layers in the register."""
     metadata = load_feature_metadata()
-    assert tuple(metadata["m_repetition_run_lengths_blocksize"].deps) == ("m_blocksizes",)
-    assert tuple(metadata["m_repetition_rate_blocksize"].deps) == ("m_repetition_run_lengths_blocksize", "m_blocksizes")
-    assert tuple(metadata["m_repetition_run_lengths_direction"].deps) == ("m_move_dirs",)
-    assert tuple(metadata["m_repetition_rate_direction"].deps) == ("m_repetition_run_lengths_direction", "m_move_dirs")
-    assert tuple(metadata["m_repetition_run_lengths_distance"].deps) == ("m_move_distances",)
-    assert tuple(metadata["m_repetition_rate_distance"].deps) == ("m_repetition_run_lengths_distance", "m_move_distances")
     assert tuple(metadata["m_repetition_run_lengths_token_use"].deps) == ("m_move_tokens_sets",)
     assert tuple(metadata["m_repetition_rate_token_use"].deps) == ("m_repetition_run_lengths_token_use", "m_move_tokens_sets")
-    assert tuple(metadata["m_repetition_run_lengths_token_use_adjacent"].deps) == ("m_move_afters", "m_destinations", "m_blocksizes", "m_move_tokens_sets")
-    assert tuple(metadata["m_repetition_rate_token_use_adjacent"].deps) == (
-        "m_repetition_run_lengths_token_use_adjacent",
-        "m_move_afters",
-        "m_destinations",
-        "m_blocksizes",
-        "m_move_tokens_sets",
-    )
-    assert tuple(metadata["m_repetition_run_lengths_destination"].deps) == ("m_destinations", "m_blocksizes")
-    assert tuple(metadata["m_repetition_rate_destination"].deps) == ("m_repetition_run_lengths_destination", "m_destinations", "m_blocksizes")
-    assert tuple(metadata["m_repetition_run_lengths_source"].deps) == ("m_sources", "m_blocksizes")
-    assert tuple(metadata["m_repetition_rate_source"].deps) == ("m_repetition_run_lengths_source", "m_sources", "m_blocksizes")
-
     for feature_id in REPETITION_FEATURES:
         assert metadata[feature_id].layer == "structure"
-    assert str(metadata["m_repetition_run_lengths_destination"].symmetry_class) == "invariant"
-    assert str(metadata["m_repetition_rate_destination"].symmetry_class) == "invariant"
-    assert str(metadata["m_repetition_run_lengths_source"].symmetry_class) == "invariant"
-    assert str(metadata["m_repetition_rate_source"].symmetry_class) == "invariant"
 
 
 def test_token_use_run_lengths_follow_required_transition_examples() -> None:

@@ -152,7 +152,7 @@ class MMoveDirs:
 
     def extract(self, state: object) -> object:
         """Return the computed result for `extract`."""
-        return {self.name: self.value(state)}
+        return {self.name: _eval_m(state, self.name)}
 
 
 @dataclass
@@ -186,7 +186,7 @@ class MMoveDistances:
 
     def extract(self, state: object) -> object:
         """Return the computed result for `extract`."""
-        return {self.name: self.value(state)}
+        return {self.name: _eval_m(state, self.name)}
 
 
 @dataclass
@@ -865,41 +865,14 @@ M_FEATURES = [
     MMoveSignedDisps(),
     MSources(),
     MDestinations(),
-    MMoveIntervalsBefore(),
-    MMoveCentersBefore(),
     MMoveTokensSets(),
-    MMoveFirstTokenColors(),
-    MMoveBefores(),
-    MMoveAfters(),
 
     # Abgeleitet
     MDirChanges(),
-    MLongestDirRun(),
-    MRepetitionRunLengthsDirection(),
-    MRepetitionRateDirection(),
-    MDirectionRunVariance(),
-    MDirectionPeriodicity(),
     MRepetitionRunLengthsTokenUse(),
-    MRepetitionRunLengthsTokenUseAdjacent(),
-    MRepetitionRunLengthsBlocksize(),
-    MRepetitionRateBlocksize(),
-    MRepetitionRunLengthsDistance(),
-    MRepetitionRateDistance(),
-    MRepetitionRateTokenUseAdjacent(),
-    MBlocksizeHist(),
-    MMeanBlocksize(),
-    MBlocksizeVariance(),
     MRepetitionRateTokenUse(),
-    MRepetitionRunLengthsDestination(),
-    MRepetitionRateDestination(),
-    MRepetitionRunLengthsSource(),
-    MRepetitionRateSource(),
     MUniqueTokensTouched(),
-    MDirBalance(),
     MNetDisplacement(),
-    MContactMoves(),
-    MDoubleContactMoves(),
-    MConnectionBreakQuality(),
 ]
 
 

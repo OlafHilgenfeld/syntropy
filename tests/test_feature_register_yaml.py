@@ -1,4 +1,6 @@
 from dataclasses import replace
+import json
+from pathlib import Path
 
 import pytest
 import yaml
@@ -14,6 +16,7 @@ from features import (
     register_feature_list,
 )
 from features.feature_metadata import default_feature_register_path
+from policies import diagnostic_feature_push_policies, policy_catalog
 
 
 def _metadata_map() -> dict[str, FeatureMetadata]:
@@ -37,6 +40,17 @@ def test_yaml_register_loads_and_is_complete() -> None:
     metadata = load_feature_metadata()
     registered = set(feature_ids(ALL_FEATURES))
     assert set(metadata.keys()) == registered
+
+
+def test_register_supports_published_histograms_and_diagnostic_policies() -> None:
+    root = Path(__file__).resolve().parents[1]
+    histogram_path = root / "DOC/portfolio/C-featureanalyse/histogramm-bins.json"
+    histograms = json.loads(histogram_path.read_text(encoding="utf-8"))
+    metadata = load_feature_metadata()
+
+    assert histograms["features"].keys() <= metadata.keys()
+    assert set(histograms["policies"]) <= {policy.policy_id for policy in policy_catalog()}
+    assert {policy.target_feature for policy in diagnostic_feature_push_policies()} <= metadata.keys()
 
 
 def test_yaml_register_is_alphabetically_sorted() -> None:

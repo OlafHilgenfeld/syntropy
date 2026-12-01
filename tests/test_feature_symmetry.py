@@ -28,7 +28,7 @@ class SymmetryCase:
     state: GameState
 
 
-CANONICAL_INPUT_FEATURES = {"a_dist_to_perfect", "a_is_perfect", "a_rank_displacement_sum"}
+CANONICAL_INPUT_FEATURES = {"a_dist_to_perfect", "a_is_perfect"}
 
 
 def _feature_engine() -> FeatureEngine:

@@ -1,7 +1,8 @@
 # Feature Register
 
 ## Zweck
-[`features/feature_register.yaml`](../features/feature_register.yaml) ist die kanonische Metadatenquelle für alle registrierten Features.
+[`features/feature_register.yaml`](../features/feature_register.yaml) enthält die Features aus den veröffentlichten Beispielen und Histogrammen sowie die Features,
+die für ihre Berechnung und dokumentierte Interpretation benötigt werden. Das YAML liefert die kanonischen Metadaten für die Feature-Laufzeit in diesem Repository.
 
 ## Featurefamilien
 
@@ -40,7 +41,7 @@ Unter `features.<feature_id>` sind folgende Felder verpflichtend:
   - `equivariant_sign_reverse`
 
 ## Neues Feature hinzufügen
-1. Feature-Implementierung in einem der Python-Featuremodule anlegen und in `A_FEATURES`/`E_FEATURES`/`M_FEATURES`/`P_FEATURES` registrieren.
+1. Das Feature einem öffentlichen Beispiel oder Histogramm zuordnen oder seine Abhängigkeit dort belegen. Die Implementierung in der passenden Python-Liste (`A_FEATURES`, `E_FEATURES`, `M_FEATURES` oder `P_FEATURES`) registrieren.
 2. Passenden Eintrag in `features/feature_register.yaml` hinzufügen (alphabetisch sortiert).
 3. `pytest -q` ausführen.
 

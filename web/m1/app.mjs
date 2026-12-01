@@ -66,6 +66,7 @@ function render(view) {
   selection = null;
   anchor = null;
   status.textContent = view.status;
+  status.dataset.status = view.status;
   moves.textContent = view.moveCount === 1 ? "1 Zug" : `${view.moveCount} Züge`;
   cardButtons = view.visibleCards.map((card, index) => makeCard(card, index, view.status === "PLAYING"));
   row.replaceChildren(marker, ...cardButtons);
@@ -103,7 +104,7 @@ function updateSelection() {
   gaps.replaceChildren();
   const view = game.view;
   if (view.status === "SOLVED" || view.status === "PERFECT") {
-    hint.textContent = "Partie beendet. Starte ein neues Spiel.";
+    hint.textContent = "Partie beendet. Wähle „Neue Hand“.";
     return;
   }
 

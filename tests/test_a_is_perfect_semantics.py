@@ -33,42 +33,32 @@ class _StrictCtx:
         return self._values[feature_id]
 
 
-def test_case_a_alignment_gate_blocks_perfect_and_zero_distance() -> None:
-    """Validate that missing alignment blocks perfect and keeps distance positive."""
+def test_case_a_solved_hand_can_have_positive_perfect_distance() -> None:
+    """Check solved and perfect status on a hand with a positive perfect distance."""
     ctx = _ctx()
     state = _state([(0, 3), (0, 2), (0, 1), (1, 3), (1, 2), (1, 1)])
 
     dist_to_solved = int(ctx.resolve(state, "a_dist_to_solved"))
-    direction_consistency = int(ctx.resolve(state, "a_direction_consistency"))
-    color_consistency = int(ctx.resolve(state, "a_color_consistency"))
-    color_direction_aligned = int(ctx.resolve(state, "a_color_direction_aligned"))
     is_perfect = int(ctx.resolve(state, "a_is_perfect"))
     dist_to_perfect = int(ctx.resolve(state, "a_dist_to_perfect"))
 
     assert dist_to_solved == 0
-    assert direction_consistency == 1
-    assert color_consistency == 1
-    assert color_direction_aligned == 0
+    assert ctx.resolve(state, "a_is_solved") == 1
     assert is_perfect == 0
     assert dist_to_perfect > 0
 
 
-def test_case_b_all_four_conditions_define_perfect_and_zero_distance() -> None:
-    """Validate that all four canonical gates imply perfect with zero perfect distance."""
+def test_case_b_perfect_hand_has_zero_perfect_distance() -> None:
+    """Check the status and distance of a perfectly ordered hand."""
     ctx = _ctx()
     state = _state([(0, 1), (0, 2), (1, 1), (1, 2)])
 
     dist_to_solved = int(ctx.resolve(state, "a_dist_to_solved"))
-    direction_consistency = int(ctx.resolve(state, "a_direction_consistency"))
-    color_consistency = int(ctx.resolve(state, "a_color_consistency"))
-    color_direction_aligned = int(ctx.resolve(state, "a_color_direction_aligned"))
     is_perfect = int(ctx.resolve(state, "a_is_perfect"))
     dist_to_perfect = int(ctx.resolve(state, "a_dist_to_perfect"))
 
     assert dist_to_solved == 0
-    assert direction_consistency == 1
-    assert color_consistency == 1
-    assert color_direction_aligned == 1
+    assert ctx.resolve(state, "a_is_solved") == 1
     assert is_perfect == 1
     assert dist_to_perfect == 0
     assert (is_perfect == 1) == (dist_to_perfect == 0)

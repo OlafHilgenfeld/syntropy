@@ -6,6 +6,7 @@ from core.mirror import mirror_move, mirror_seq
 from core.policy_canonicalization import canonicalize
 from core.state_model import Deck, GameState, Move
 from features import ALL_FEATURES, FeatureEngine, FeatureRegistry, register_feature_list
+from features.m_features import MMoveDirs, MMoveDistances
 from policies.feature_push import FeaturePushPolicy
 from policies import PolicyContext, RandomPolicy
 from policies.greedy_disorder import GreedyDisorderPolicy
@@ -138,12 +139,9 @@ def test_direction_neutral_and_direction_sensitive_m_features() -> None:
     neutral_ids = [
         "m_blocksizes",
         "m_move_distances",
-        "m_mean_blocksize",
-        "m_blocksize_variance",
         "m_unique_tokens_touched",
     ]
     signed_ids = [
-        "m_dir_balance",
         "m_net_displacement",
     ]
 
@@ -152,6 +150,9 @@ def test_direction_neutral_and_direction_sensitive_m_features() -> None:
         mirrored_state = _mirror_state_with_history(state)
         values = engine.eval_many(state, neutral_ids + signed_ids)
         mirrored_values = engine.eval_many(mirrored_state, neutral_ids + signed_ids)
+
+        assert MMoveDirs().extract(state) == {"m_move_dirs": engine.eval(state, "m_move_dirs")}
+        assert MMoveDistances().extract(state) == {"m_move_distances": values["m_move_distances"]}
 
         for fid in neutral_ids:
             assert values[fid] == mirrored_values[fid]

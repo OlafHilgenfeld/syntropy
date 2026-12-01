@@ -77,9 +77,9 @@ Die Hintergrundfläche interpoliert die Werte zwischen belegten Punkten in einem
 
 ## Wachstum
 
-![RealState-BFS für n=1 bis n=12 mit Zugparametern, erreichten Zuständen und äußerster Schale](diagramme/bfs-wachstum-realstate.png)
+![RealState-BFS für n=1 bis n=12 mit Zugparametern, erreichten Zuständen und äußerster Schale](diagramme/bfs-wachstum-canonicalstate.png)
 
-`legal_move_count` zählt legale Zugparameter pro Zustand. `reached_states` zählt die ab Perfect erreichten Permutationen. `count_farthest_states` zählt Zustände in der äußersten Schale der jeweiligen Breitensuche. Die beiden Zustandsachsen sind logarithmisch. Die Zugparameterachse verwendet eine symmetrische logarithmische Skala, die den Wert null bei `n=1` einschließt. [Messwerte als CSV](diagramme/bfs-wachstum-realstate.csv)
+`legal_move_count` zählt legale Zugparameter pro Zustand. `reached_states` zählt die ab Perfect erreichten Permutationen. `count_farthest_states` zählt Zustände in der äußersten Schale der jeweiligen Breitensuche. Die beiden Zustandsachsen sind logarithmisch. Die Zugparameterachse verwendet eine symmetrische logarithmische Skala, die den Wert null bei `n=1` einschließt.
 
 ## Abbildungen reproduzieren
 
