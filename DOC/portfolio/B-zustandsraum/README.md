@@ -21,7 +21,7 @@ Die Rollen `(0,2)` und `(2,0)` enthalten naturgemäß je genau einen Zustand. En
 
 - **Implementierte Lösungsansätze**:
 	- Die BFS-Läufe lieferten für jeden Zustand das Distanzpaar `(dP,dR)`. Nun wird für jeden Zustand bestimmt, ob Züge existieren, die `dP` und `dR` jeweils verringern, vergrößern oder beibehalten. Diese Information wird in 6 Flags gespeichert und bildet zusammen mit dem Distanzpaar die Rollen-Signatur eines Zustandes.
-	- Der Rollen-Graph gruppiert die Zustände nach ihren Signaturen. [Kompressionsdaten](../../analysis_exports/role_coordinate_compression_summary.csv)
+	- Der Rollen-Graph gruppiert die Zustände nach ihren Signaturen. [Koordinaten und Signaturklassen](koordinaten.md)
 
 **Ergebnis.** Bei drei Karten verbinden zwölf eindeutige Kanten sechs Permutationen. Vier davon liegen bei `(1,1)`. Bei vier Karten gibt es 24 Permutationen und 120 eindeutige Kanten. Eine **strukturelle Signaturklasse** fasst Zustände mit demselben Distanzpaar, demselben Distanzpaar ihrer Umkehrung und denselben Nachbarschaftsmerkmalen zusammen. Eine Koordinate kann mehrere Zustände und mehrere Signaturklassen enthalten. Bei sechs Karten liegen 16 Klassen auf 14 Koordinaten.
 
@@ -32,7 +32,7 @@ Jeder Knoten steht für eine strukturelle Signaturklasse. Seine Zahl zählt ihre
 [Interaktiven Zustandsgraphen öffnen](http://127.0.0.1:8765/realstate_viewer/) (lokale Vorschau)
 
 **Direkte Vorhersagbarkeit aus einer Permutation**:
-- **P-Features**: Um die Frage zu klären, wie gut aus der Anordnung eines Zustandes `(dP,dR)` geschätzt werden kann, wurden zwölf Permutationsmerkmale implementiert. Diese messen Breakpoints, erhaltene Nachbarschaften, dichte Blöcke und monotone Runs. [P-Features](../../features/p_features.py)
+- **P-Features**: Um die Frage zu klären, wie gut aus der Anordnung eines Zustandes `(dP,dR)` geschätzt werden kann, wurden zwölf Permutationsmerkmale implementiert. Diese messen Breakpoints, erhaltene Nachbarschaften, dichte Blöcke und monotone Runs. [P-Features](../../../features/p_features.py)
 - **MCCF**: Die *Most Common Coordinate Fraction* ist bei festem `n` der Anteil des häufigsten exakten Distanzpaars unter Zuständen mit derselben P-Feature-Signatur. Werte unter eins belegen Mehrdeutigkeit der Signatur. Dieser Wert ist den Zustandsgraphen als Heatmap hinterlegbar. Interessant ist hierbei, dass niedrige Werte auch vor dem jeweils maximalen Abstand zu `P` und `R` vorkommen. [Berechnung und Bildlesart](belege.md#mccf)
 
 ## Wachstum

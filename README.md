@@ -43,7 +43,7 @@ Dies ist eine abgeschwächte Version von `P` und wird forthin als `SOLVED` bezei
 ## Zugmechanik
 
 Zur Veranschaulichung kann die Zugmechanik direkt ausprobiert werden. In einer Hand mit zehn Karten lassen sich Einzelkarten direkt bewegen oder zusammenhängende Karten vorher  markieren. Die Oberfläche zeigt die Zugzahl und den Spielstatus (`PLAYING`, `SOLVED`, `PERFECT`).
-[Zugmechanik im Browser probieren](http://127.0.0.1:8000/m1_web/)
+[Zugmechanik im Browser probieren](http://127.0.0.1:8000/) · [Demo lokal starten](DOC/demo/m1/web.md#lokal-spielen-und-prüfen)
 
 ## Forschungsfragen
 

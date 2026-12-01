@@ -27,16 +27,16 @@ Beispiele:
 | M | `m_unique_tokens_touched` | Zahl verschiedener insgesamt bewegter Karten |
 
 **Architekturanforderungen**:
-- **einfache Erweiterbarkeit**: Jedes neue Feature ergänzt eine Python-Berechnung und einen YAML-Eintrag mit derselben ID und expliziten Abhängigkeiten. [Feature-Register](../../features/feature_register.yaml)
+- **einfache Erweiterbarkeit**: Jedes neue Feature ergänzt eine Python-Berechnung und einen YAML-Eintrag mit derselben ID und expliziten Abhängigkeiten. [Feature-Register](../../../features/feature_register.yaml)
 - **Testläufe mit Feature-Pushern**: Diagnostische Policies minimieren oder maximieren ausgewählte Features über legale Folgezustände und sind für Batchläufe separat auswählbar.
-- **Laufzeitproblematik:** Batch-Läufe mit mehreren Policies über signifikante Mengen von Ausgangszuständen erfordern effiziente Feature-Berechnung. Aufgrund der Abhängigkeiten vieler komplexer Features von wenigen einfachen Features, ist unnötige Redundanz für teils erhebliche Laufzeiten verantwortlich. Auch ist die Erzeugung der Folgezüge stark optimierbar. Der sog. FastPath nutzt eine vorberechnete Matrix, um die Folgezustände zu erzeugen. NumPy bündelt einen Teil der Bewertung, und der Feature-Cache vermeidet doppelte Teilberechnungen innerhalb einer Auswertung. [FastPath](../../policies/fast_numpy/move_basis.py)
+- **Laufzeitproblematik:** Batch-Läufe mit mehreren Policies über signifikante Mengen von Ausgangszuständen erfordern effiziente Feature-Berechnung. Aufgrund der Abhängigkeiten vieler komplexer Features von wenigen einfachen Features, ist unnötige Redundanz für teils erhebliche Laufzeiten verantwortlich. Auch ist die Erzeugung der Folgezüge stark optimierbar. Der sog. FastPath nutzt eine vorberechnete Matrix, um die Folgezustände zu erzeugen. NumPy bündelt einen Teil der Bewertung, und der Feature-Cache vermeidet doppelte Teilberechnungen innerhalb einer Auswertung. [FastPath](../../../policies/fast_numpy/move_basis.py)
 
 **Implementierte Lösung mittels DAG und Cache**
-- **Layers**: Jedes Feature gehört einem Layer an, der sie in Rohgrößen (`basis`), Ableitungen zu Mustern oder Defekten (`structure`) und gebündelte Kennzahlen (`composite`) unterteilt. [Layer-Snapshot](../../DOC/SNAPSHOTS/SYSTEM/10_architecture/SNAPSHOT-FEATURE-LAYER-KOMPETENZEN-GUIDERAIL-001.md)
+- **Layers**: Jedes Feature gehört einem Layer an, der sie in Rohgrößen (`basis`), Ableitungen zu Mustern oder Defekten (`structure`) und gebündelte Kennzahlen (`composite`) unterteilt. [Layer-Deklaration im Feature-Register](../../FEATURE_REGISTER.md#pflichtfelder-pro-feature)
 - **weitere wesentliche Bestandteile:** Die Registry prüft Abhängigkeiten, Zyklen und Layer-Regeln. Die Engine wertet den angeforderten Teilgraphen topologisch aus und speichert Zwischenwerte im `FeatureContext` der jeweiligen Auswertung.
 
 **Absicherung durch Tests**
-- **insbesondere Mirror-Invarianz**: Tests vergleichen Zustände und ganze Zugverläufe mit ihren Spiegelbildern, unter anderem für die Distanz-Features auf kanonischer Eingabe. [Mirror-Tests](../../tests/test_feature_mirror_properties.py)
+- **insbesondere Mirror-Invarianz**: Tests vergleichen Zustände und ganze Zugverläufe mit ihren Spiegelbildern, unter anderem für die Distanz-Features auf kanonischer Eingabe. [Mirror-Tests](../../../tests/test_feature_mirror_properties.py)
 - **Symmetrieklassen**: Verschiedene Klassen von Features zeigen unterschiedliches Verhalten bei Spiegelung. Die Korrektheit dieses Verhaltens wird ebenfalls durch Tests abgesichert. Die meisten Features haben flache Listen als Datentyp. Folgende Transformationen wurden unter Spiegelung beobachtet:
   - `invariant` –  keine Veränderung
   - `antisymmetric` – Vorzeichenumkehrung bei gleicher Reihenfolge

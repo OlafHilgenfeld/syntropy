@@ -3,11 +3,11 @@
 Per Definition wird nicht zwischen perfekter Sortierung `P` und ihrem Spiegelbild `R` unterschieden. Folglich findet auch keine Unterscheidung zwischen jeder beliebigen Permutation von `P` und ihrem Spiegelbild statt. Zur garantierten Gleichbehandlung zweier solcher gespiegelter Zustände, werden beide Spiegelbilder intern in eine einzige ununterscheidbare Repräsentierung überführt.
 
 - **Interne kanonische Repräsentierung als semantische Wahrheit**:
-	- Die Kanonisierung vergleicht die Endkarten und kehrt den Zustand um, wenn die letzte Karte lexikografisch kleiner ist als die erste. Die kanonische Orientierung ist maßgeblich für Policies, Feature-Auswertung, Endzustandsprüfung und JSONL-Logs. [Kanonisierung](../../core/policy_canonicalization.py) · [Runtime-Snapshot](../../DOC/SNAPSHOTS/SYSTEM/10_architecture/SNAPSHOT-CANONICAL-SEMANTIC-RUNTIME-001.md)
+	- Die Kanonisierung vergleicht die Endkarten und kehrt den Zustand um, wenn die letzte Karte lexikografisch kleiner ist als die erste. Die kanonische Orientierung ist maßgeblich für Policies, Feature-Auswertung, Endzustandsprüfung und JSONL-Logs. [Kanonisierung](../../../core/policy_canonicalization.py) · [Runtime-Snapshot](../../SNAPSHOTS/SYSTEM/10_architecture/SNAPSHOT-CANONICAL-SEMANTIC-RUNTIME-001.md)
 
 Die Darstellung des Zustandes nach außen hin soll jedoch weiterhin sämtliche Spiegelungen gleichsam ermöglichen. Diese Differenzierung wird durch ein `mirror_flag` erreicht.
 - **RealState für die Darstellung**:
-	- Die sichtbare Reihenfolge lässt sich aus kanonischer Folge und `mirror_flag` rekonstruieren. Das Flag spiegelt bei Bedarf die angezeigte Reihe sowie die Quell- und Zielindizes eines UI-Zugs. Wenn die anschließende Kanonisierung die Reihe erneut umdreht, wechselt das Flag per XOR. [Zugspiegelung](../../core/mirror.py)
+	- Die sichtbare Reihenfolge lässt sich aus kanonischer Folge und `mirror_flag` rekonstruieren. Das Flag spiegelt bei Bedarf die angezeigte Reihe sowie die Quell- und Zielindizes eines UI-Zugs. Wenn die anschließende Kanonisierung die Reihe erneut umdreht, wechselt das Flag per XOR. [Zugspiegelung](../../../core/mirror.py)
 
 
 ## Auswirkungen auf Features
