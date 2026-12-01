@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111721">
+  <meta name="description" content="Sortiere zehn Karten mit Blockzügen. Die spielbare Browser-Demo zu SYNTROPY M1.">
+  <title>SYNTROPY M1 · Karten sortieren</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="project">SYNTROPY M1</p>
+      <h1>Karten sortieren</h1>
+      <p>Bringe jede vorkommende Farbe in einen Block und sortiere die Werte darin.</p>
+    </header>
+
+    <section class="table" aria-label="Spiel">
+      <div class="toolbar">
+        <p id="progress" role="status"><strong id="status">PLAYING</strong><span id="moves">0 Züge</span></p>
+        <button id="restart" class="restart" type="button">Neues Spiel</button>
+      </div>
+      <p id="error" role="alert" hidden>Neues Spiel konnte nicht gestartet werden.</p>
+      <div id="board" class="board">
+        <div id="selection-band" class="selection-band" aria-hidden="true">
+          <span id="marquee" hidden></span>
+        </div>
+        <div id="card-row" class="card-row" role="group" aria-label="Karten">
+          <span id="marker" aria-hidden="true" hidden></span>
+        </div>
+        <div id="gaps" class="gaps" role="group" aria-label="Einfügepositionen"></div>
+      </div>
+      <p id="hint" class="hint">Ziehe eine Karte oder wähle sie aus.</p>
+      <noscript>Zum Spielen muss JavaScript aktiviert sein.</noscript>
+    </section>
+
+    <details>
+      <summary>Bedienung und Regeln</summary>
+      <ul>
+        <li><strong>Mit der Maus</strong> ziehst du eine Karte zur Einfügelinie. Ziehe oberhalb der Kartenreihe einen Rahmen über mehrere Nachbarkarten, um sie gemeinsam zu bewegen.</li>
+        <li><strong>Per Touch oder Tastatur</strong> wählst du eine Karte oder beide Endkarten eines Blocks und dann eine Einfügeposition. Mit Tab wechselst du den Fokus, mit Enter oder Leertaste wählst du aus. Escape hebt die Auswahl auf.</li>
+        <li>Für <strong>SOLVED</strong> liegt jede vorkommende Farbe in einem Block und ihre Werte sind auf- oder absteigend sortiert.</li>
+        <li>Für <strong>PERFECT</strong> folgen alle Farbblöcke derselben Richtung wie die Farbfolge Rot, Orange, Grün, Blau oder deren Umkehrung. Fehlende Farben werden übersprungen. Einzelkarten passen in beide Richtungen.</li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>
