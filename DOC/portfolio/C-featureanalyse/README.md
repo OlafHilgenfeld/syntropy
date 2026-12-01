@@ -1,4 +1,4 @@
-# B · Multidimensionale Featureanalyse
+# C · Multidimensionale Featureanalyse
 
 Es existieren beliebig viele Wege, die Kartenreihenfolge in eine der beiden perfekten Sortierungen, `P` und `R`, zu überführen. Diese Wege können anhand verschiedener Merkmale differenziert werden.
 

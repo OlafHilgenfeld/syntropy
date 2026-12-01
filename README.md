@@ -50,15 +50,16 @@ Zur Veranschaulichung kann die Zugmechanik direkt ausprobiert werden. In einer H
 1. Wie viele Züge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
 2. Lassen sich unterschiedliche Arten von Lösungswegen durch die Gewichtung mehrerer Klassen von Merkmalen, so bewerten dass sie statistisch äquivalent sind?
 
-[![Sechs Kartenpermutationen mit zwölf legalen Verbindungen, BFS-Distanzpaaren und Adjazenzmatrix](DOC/portfolio/A-zustandsraum/diagramme/zustandsgraph-n3-adjazenz.png)](DOC/portfolio/A-zustandsraum/README.md)
+[![Sechs Kartenpermutationen mit zwölf legalen Verbindungen, BFS-Distanzpaaren und Adjazenzmatrix](DOC/portfolio/B-zustandsraum/diagramme/zustandsgraph-n3-adjazenz.png)](DOC/portfolio/B-zustandsraum/README.md)
 
 ## Fallstudien
 
 | Fallstudie | Beleg |
 | --- | --- |
-| [A · Zustandsraumanalyse](DOC/portfolio/A-zustandsraum/README.md) | BFS-Distanzen, strukturelle Signaturklassen und MCCF |
-| [B · Multidimensionale Featureanalyse](DOC/portfolio/B-featureanalyse/README.md) | Zehn Merkmale, unterschiedliche Lösungsprofile und der Auswertungsgraph |
-| [C · Spiegelinvarianz](DOC/portfolio/C-spiegelinvarianz/README.md) | Spiegeloperatoren, kanonischer Zustand und sichtbare Reihenfolge |
+| [A · Breitensuche bis `n=12`](DOC/portfolio/A-breitensuche/README.md) | Inhalt folgt noch. |
+| [B · Zustandsraumanalyse](DOC/portfolio/B-zustandsraum/README.md) | BFS-Distanzen, strukturelle Signaturklassen und MCCF |
+| [C · Multidimensionale Featureanalyse](DOC/portfolio/C-featureanalyse/README.md) | Zehn Merkmale, unterschiedliche Lösungsprofile und der Auswertungsgraph |
+| [D · Spiegelinvarianz](DOC/portfolio/D-spiegelinvarianz/README.md) | Spiegeloperatoren, kanonischer Zustand und sichtbare Reihenfolge |
 | [E · Agentische Qualitätssicherung](DOC/portfolio/E-agentische-qs/README.md) | Anforderungen, positive und negative Tests sowie Review-Gates |
 
 [Technische Snapshots](DOC/SNAPSHOTS/META/SNAPSHOT_INDEX.md) · [Copyright · All Rights Reserved](COPYRIGHT.md) · [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md)

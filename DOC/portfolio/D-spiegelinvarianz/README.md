@@ -1,4 +1,4 @@
-# C · Spiegelinvarianz
+# D · Spiegelinvarianz
 
 Per Definition wird nicht zwischen perfekter Sortierung `P` und ihrem Spiegelbild `R` unterschieden. Folglich findet auch keine Unterscheidung zwischen jeder beliebigen Permutation von `P` und ihrem Spiegelbild statt. Zur garantierten Gleichbehandlung zweier solcher gespiegelter Zustände, werden beide Spiegelbilder intern in eine einzige ununterscheidbare Repräsentierung überführt.
 

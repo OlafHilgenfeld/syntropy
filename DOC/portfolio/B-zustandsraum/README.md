@@ -1,4 +1,4 @@
-# A · Zustandsraumanalyse
+# B · Zustandsraumanalyse
 
 Die Frage nach dem Zusammenhang verschiedener Permutationen und die Vermutung, das dieser bei steigendem `n` zunehmend komplex wird, hat zu einer systematischen Analyse des Zustandsraumes geführt.
 Vordegründig war die Frage, wie viele Züge `R` von `P` entfernt liegt, und ob es Zustände gibt, die noch weiter entfernt liegen. Zunächst wurden beispielhafte Betrachtungen für kleine `n` durchgeführt.
@@ -29,7 +29,7 @@ Die Rollen `(0,2)` und `(2,0)` enthalten naturgemäß je genau einen Zustand. En
 
 Jeder Knoten steht für eine strukturelle Signaturklasse. Seine Zahl zählt ihre Zustände. Kanten bündeln Züge zwischen Klassen.
 
----interaktiver Zustandsgraph---
+[Interaktiven Zustandsgraphen öffnen](http://127.0.0.1:8765/realstate_viewer/) (lokale Vorschau)
 
 **Direkte Vorhersagbarkeit aus einer Permutation**:
 - **P-Features**: Um die Frage zu klären, wie gut aus der Anordnung eines Zustandes `(dP,dR)` geschätzt werden kann, wurden zwölf Permutationsmerkmale implementiert. Diese messen Breakpoints, erhaltene Nachbarschaften, dichte Blöcke und monotone Runs. [P-Features](../../features/p_features.py)

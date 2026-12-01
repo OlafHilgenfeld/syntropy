@@ -9,8 +9,8 @@ A erfasst Ausrichtung und Ordnung einschließlich der M1-Statusprädikate.
 M beschreibt mechanische Eigenschaften.
 E beschreibt aufwandsbezogene Merkmale.
 P beschreibt reine Permutationen anhand von Beziehungen, dichten Blöcken
-und monotonen Teilstrukturen. Die [Zustandsraumanalyse](portfolio/A-zustandsraum/README.md) verwendet P für die
-deskriptive Signaturanalyse. Die [Featureanalyse](portfolio/B-featureanalyse/README.md)
+und monotonen Teilstrukturen. Die [Zustandsraumanalyse](portfolio/B-zustandsraum/README.md) verwendet P für die
+deskriptive Signaturanalyse. Die [Featureanalyse](portfolio/C-featureanalyse/README.md)
 zeigt je eine Auswahl aus A, E und M.
 
 ## Trennung

@@ -20,7 +20,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORTS = ROOT / "analysis_exports"
-FIGURES = ROOT / "DOC/portfolio/A-zustandsraum/diagramme"
+FIGURES = ROOT / "DOC/portfolio/B-zustandsraum/diagramme"
 
 BACKGROUND = "#f8fafb"
 INK = "#253e52"
