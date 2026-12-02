@@ -62,4 +62,4 @@ Die 3 Histogramme pro Feature zeigen:
 - `start` ODER `raw` – Werte zu Beginn (vor 1. Zug) ODER akkumuliert über alle Züge
 - `end | policy target reached` – Werte zum Endstand wenn `PERFECT` oder  `SOLVED` (nur bei *feature_push_a_dist_to_solved*) erreicht wurde
 
-[Histogramme für neun skalare Merkmale und Stichprobenbeschreibung](belege.md#historische-histogramme)
+![Gruppierte Histogramme für neun skalare Merkmale](histogramme.png)
