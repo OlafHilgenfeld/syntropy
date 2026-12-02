@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "N": 1,
+    "distance_histogram_from_perfect": {
+      "0": 1
+    },
+    "distance_histogram_from_reverseperfect": {
+      "0": 1
+    },
+    "edge_export": "role_aggregated_counts_only_no_raw_edges",
+    "largest_role_count": 1,
+    "largest_role_id": "role_0000",
+    "raw_edge_count_counted": 0,
+    "raw_move_count": 0,
+    "reverse_relation": "external_involution_not_move_edge",
+    "role_edge_count": 0,
+    "role_node_count": 1,
+    "runtime_is_excluded_for_determinism": true,
+    "state_count": 1
+  },
+  "reverse_color_groups": {
+    "role_0000": "role_0000"
+  },
+  "reverse_links": [
+    {
+      "is_self_reverse_role": true,
+      "reverse_pair_count": 1,
+      "source_role_id": "role_0000",
+      "target_role_id": "role_0000"
+    }
+  ],
+  "role_edges": [],
+  "role_nodes": [
+    {
+      "contains_perfect": true,
+      "contains_reverse_perfect": true,
+      "count": 1,
+      "distance_pairs_present": [
+        [
+          0,
+          0
+        ]
+      ],
+      "example_state_ids": [
+        0
+      ],
+      "is_bidirectional_middle_role": true,
+      "role_id": "role_0000",
+      "role_signature": [
+        0,
+        0,
+        0,
+        0,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}
