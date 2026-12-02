@@ -63,3 +63,5 @@ Die 3 Histogramme pro Feature zeigen:
 - `end | policy target reached` – Werte zum Endstand wenn `PERFECT` oder  `SOLVED` (nur bei *feature_push_a_dist_to_solved*) erreicht wurde
 
 ![Gruppierte Histogramme für neun skalare Merkmale](histogramme.png)
+
+[weiteres zur Stichprobenbeschreibung](belege.md#historische-histogramme)
