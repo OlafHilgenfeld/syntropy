@@ -21,3 +21,4 @@ venv/
 !/analysis_exports/realstate_role_graph_direct_n[1-9].json
 !/analysis_exports/realstate_role_graph_direct_n1[0-2].json
 !/analysis_exports/portfolio_mccf_n6_n10.parquet
+/analysis/output/
