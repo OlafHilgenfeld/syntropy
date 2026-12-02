@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "N": 2,
+    "distance_histogram_from_perfect": {
+      "0": 1,
+      "1": 1
+    },
+    "distance_histogram_from_reverseperfect": {
+      "0": 1,
+      "1": 1
+    },
+    "edge_export": "role_aggregated_counts_only_no_raw_edges",
+    "largest_role_count": 1,
+    "largest_role_id": "role_0001",
+    "raw_edge_count_counted": 4,
+    "raw_move_count": 2,
+    "reverse_relation": "external_involution_not_move_edge",
+    "role_edge_count": 2,
+    "role_node_count": 2,
+    "runtime_is_excluded_for_determinism": true,
+    "state_count": 2
+  },
+  "reverse_color_groups": {
+    "role_0000": "role_0000",
+    "role_0001": "role_0000"
+  },
+  "reverse_links": [
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 1,
+      "source_role_id": "role_0000",
+      "target_role_id": "role_0001"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 1,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0000"
+    }
+  ],
+  "role_edges": [
+    {
+      "raw_edge_count": 2,
+      "source_role_id": "role_0000",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 2,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0000"
+    }
+  ],
+  "role_nodes": [
+    {
+      "contains_perfect": true,
+      "contains_reverse_perfect": false,
+      "count": 1,
+      "distance_pairs_present": [
+        [
+          0,
+          1
+        ]
+      ],
+      "example_state_ids": [
+        0
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0000",
+      "role_signature": [
+        0,
+        1,
+        1,
+        0,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": true,
+      "count": 1,
+      "distance_pairs_present": [
+        [
+          1,
+          0
+        ]
+      ],
+      "example_state_ids": [
+        1
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0001",
+      "role_signature": [
+        1,
+        0,
+        0,
+        1,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  ]
+}

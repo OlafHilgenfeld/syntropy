@@ -1,0 +1,1447 @@
+{
+  "metadata": {
+    "N": 9,
+    "distance_histogram_from_perfect": {
+      "0": 1,
+      "1": 120,
+      "2": 4284,
+      "3": 52512,
+      "4": 191636,
+      "5": 114327
+    },
+    "distance_histogram_from_reverseperfect": {
+      "0": 1,
+      "1": 120,
+      "2": 4284,
+      "3": 52512,
+      "4": 191636,
+      "5": 114327
+    },
+    "edge_export": "role_aggregated_counts_only_no_raw_edges",
+    "largest_role_count": 104134,
+    "largest_role_id": "role_0013",
+    "raw_edge_count_counted": 87091200,
+    "raw_move_count": 240,
+    "reverse_relation": "external_involution_not_move_edge",
+    "role_edge_count": 127,
+    "role_node_count": 21,
+    "runtime_is_excluded_for_determinism": true,
+    "state_count": 362880
+  },
+  "reverse_color_groups": {
+    "role_0000": "role_0000",
+    "role_0001": "role_0001",
+    "role_0002": "role_0002",
+    "role_0003": "role_0003",
+    "role_0004": "role_0004",
+    "role_0005": "role_0005",
+    "role_0006": "role_0003",
+    "role_0007": "role_0007",
+    "role_0008": "role_0008",
+    "role_0009": "role_0009",
+    "role_0010": "role_0001",
+    "role_0011": "role_0004",
+    "role_0012": "role_0008",
+    "role_0013": "role_0013",
+    "role_0014": "role_0014",
+    "role_0015": "role_0000",
+    "role_0016": "role_0002",
+    "role_0017": "role_0005",
+    "role_0018": "role_0009",
+    "role_0019": "role_0014",
+    "role_0020": "role_0020"
+  },
+  "reverse_links": [
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 1,
+      "source_role_id": "role_0000",
+      "target_role_id": "role_0015"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 10,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0010"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 110,
+      "source_role_id": "role_0002",
+      "target_role_id": "role_0016"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 10,
+      "source_role_id": "role_0003",
+      "target_role_id": "role_0006"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 1390,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0011"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 2884,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0017"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 10,
+      "source_role_id": "role_0006",
+      "target_role_id": "role_0003"
+    },
+    {
+      "is_self_reverse_role": true,
+      "reverse_pair_count": 1970,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0007"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 22602,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0012"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 27930,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0018"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 10,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0001"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 1390,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0004"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 22602,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0008"
+    },
+    {
+      "is_self_reverse_role": true,
+      "reverse_pair_count": 104134,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0013"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 63500,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0019"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 1,
+      "source_role_id": "role_0015",
+      "target_role_id": "role_0000"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 110,
+      "source_role_id": "role_0016",
+      "target_role_id": "role_0002"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 2884,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0005"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 27930,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0009"
+    },
+    {
+      "is_self_reverse_role": false,
+      "reverse_pair_count": 63500,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0014"
+    },
+    {
+      "is_self_reverse_role": true,
+      "reverse_pair_count": 19902,
+      "source_role_id": "role_0020",
+      "target_role_id": "role_0020"
+    }
+  ],
+  "role_edges": [
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0000",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 220,
+      "source_role_id": "role_0000",
+      "target_role_id": "role_0002"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0000"
+    },
+    {
+      "raw_edge_count": 40,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 240,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0002"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0003"
+    },
+    {
+      "raw_edge_count": 820,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 1260,
+      "source_role_id": "role_0001",
+      "target_role_id": "role_0005"
+    },
+    {
+      "raw_edge_count": 220,
+      "source_role_id": "role_0002",
+      "target_role_id": "role_0000"
+    },
+    {
+      "raw_edge_count": 240,
+      "source_role_id": "role_0002",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 2840,
+      "source_role_id": "role_0002",
+      "target_role_id": "role_0002"
+    },
+    {
+      "raw_edge_count": 6680,
+      "source_role_id": "role_0002",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 16420,
+      "source_role_id": "role_0002",
+      "target_role_id": "role_0005"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0003",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 420,
+      "source_role_id": "role_0003",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0003",
+      "target_role_id": "role_0006"
+    },
+    {
+      "raw_edge_count": 600,
+      "source_role_id": "role_0003",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 1340,
+      "source_role_id": "role_0003",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 820,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 6680,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0002"
+    },
+    {
+      "raw_edge_count": 420,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0003"
+    },
+    {
+      "raw_edge_count": 39720,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 42140,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0005"
+    },
+    {
+      "raw_edge_count": 14980,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 136820,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 92020,
+      "source_role_id": "role_0004",
+      "target_role_id": "role_0009"
+    },
+    {
+      "raw_edge_count": 1260,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0001"
+    },
+    {
+      "raw_edge_count": 16420,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0002"
+    },
+    {
+      "raw_edge_count": 42140,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 137240,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0005"
+    },
+    {
+      "raw_edge_count": 147080,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 348020,
+      "source_role_id": "role_0005",
+      "target_role_id": "role_0009"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0006",
+      "target_role_id": "role_0003"
+    },
+    {
+      "raw_edge_count": 600,
+      "source_role_id": "role_0006",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0006",
+      "target_role_id": "role_0010"
+    },
+    {
+      "raw_edge_count": 420,
+      "source_role_id": "role_0006",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 1340,
+      "source_role_id": "role_0006",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 600,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0003"
+    },
+    {
+      "raw_edge_count": 14980,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 600,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0006"
+    },
+    {
+      "raw_edge_count": 40560,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 124220,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 14980,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 124220,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 152640,
+      "source_role_id": "role_0007",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 1340,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0003"
+    },
+    {
+      "raw_edge_count": 136820,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 147080,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0005"
+    },
+    {
+      "raw_edge_count": 124220,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 1219120,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 880980,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0009"
+    },
+    {
+      "raw_edge_count": 370560,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 1859840,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 684520,
+      "source_role_id": "role_0008",
+      "target_role_id": "role_0014"
+    },
+    {
+      "raw_edge_count": 92020,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0004"
+    },
+    {
+      "raw_edge_count": 348020,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0005"
+    },
+    {
+      "raw_edge_count": 880980,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 2044720,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0009"
+    },
+    {
+      "raw_edge_count": 1403940,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 1933520,
+      "source_role_id": "role_0009",
+      "target_role_id": "role_0014"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0006"
+    },
+    {
+      "raw_edge_count": 40,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0010"
+    },
+    {
+      "raw_edge_count": 820,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0015"
+    },
+    {
+      "raw_edge_count": 240,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0016"
+    },
+    {
+      "raw_edge_count": 1260,
+      "source_role_id": "role_0010",
+      "target_role_id": "role_0017"
+    },
+    {
+      "raw_edge_count": 420,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0006"
+    },
+    {
+      "raw_edge_count": 14980,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 820,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0010"
+    },
+    {
+      "raw_edge_count": 39720,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 136820,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 6680,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0016"
+    },
+    {
+      "raw_edge_count": 42140,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0017"
+    },
+    {
+      "raw_edge_count": 92020,
+      "source_role_id": "role_0011",
+      "target_role_id": "role_0018"
+    },
+    {
+      "raw_edge_count": 1340,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0006"
+    },
+    {
+      "raw_edge_count": 124220,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 370560,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 136820,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 1219120,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 1859840,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 147080,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0017"
+    },
+    {
+      "raw_edge_count": 880980,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0018"
+    },
+    {
+      "raw_edge_count": 684520,
+      "source_role_id": "role_0012",
+      "target_role_id": "role_0019"
+    },
+    {
+      "raw_edge_count": 152640,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0007"
+    },
+    {
+      "raw_edge_count": 1859840,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 1403940,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0009"
+    },
+    {
+      "raw_edge_count": 1859840,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 9500080,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 3978480,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0014"
+    },
+    {
+      "raw_edge_count": 1403940,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0018"
+    },
+    {
+      "raw_edge_count": 3978480,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0019"
+    },
+    {
+      "raw_edge_count": 854920,
+      "source_role_id": "role_0013",
+      "target_role_id": "role_0020"
+    },
+    {
+      "raw_edge_count": 684520,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0008"
+    },
+    {
+      "raw_edge_count": 1933520,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0009"
+    },
+    {
+      "raw_edge_count": 3978480,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 5427640,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0014"
+    },
+    {
+      "raw_edge_count": 1790560,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0019"
+    },
+    {
+      "raw_edge_count": 1425280,
+      "source_role_id": "role_0014",
+      "target_role_id": "role_0020"
+    },
+    {
+      "raw_edge_count": 20,
+      "source_role_id": "role_0015",
+      "target_role_id": "role_0010"
+    },
+    {
+      "raw_edge_count": 220,
+      "source_role_id": "role_0015",
+      "target_role_id": "role_0016"
+    },
+    {
+      "raw_edge_count": 240,
+      "source_role_id": "role_0016",
+      "target_role_id": "role_0010"
+    },
+    {
+      "raw_edge_count": 6680,
+      "source_role_id": "role_0016",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 220,
+      "source_role_id": "role_0016",
+      "target_role_id": "role_0015"
+    },
+    {
+      "raw_edge_count": 2840,
+      "source_role_id": "role_0016",
+      "target_role_id": "role_0016"
+    },
+    {
+      "raw_edge_count": 16420,
+      "source_role_id": "role_0016",
+      "target_role_id": "role_0017"
+    },
+    {
+      "raw_edge_count": 1260,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0010"
+    },
+    {
+      "raw_edge_count": 42140,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 147080,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 16420,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0016"
+    },
+    {
+      "raw_edge_count": 137240,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0017"
+    },
+    {
+      "raw_edge_count": 348020,
+      "source_role_id": "role_0017",
+      "target_role_id": "role_0018"
+    },
+    {
+      "raw_edge_count": 92020,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0011"
+    },
+    {
+      "raw_edge_count": 880980,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 1403940,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 348020,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0017"
+    },
+    {
+      "raw_edge_count": 2044720,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0018"
+    },
+    {
+      "raw_edge_count": 1933520,
+      "source_role_id": "role_0018",
+      "target_role_id": "role_0019"
+    },
+    {
+      "raw_edge_count": 684520,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0012"
+    },
+    {
+      "raw_edge_count": 3978480,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 1790560,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0014"
+    },
+    {
+      "raw_edge_count": 1933520,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0018"
+    },
+    {
+      "raw_edge_count": 5427640,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0019"
+    },
+    {
+      "raw_edge_count": 1425280,
+      "source_role_id": "role_0019",
+      "target_role_id": "role_0020"
+    },
+    {
+      "raw_edge_count": 854920,
+      "source_role_id": "role_0020",
+      "target_role_id": "role_0013"
+    },
+    {
+      "raw_edge_count": 1425280,
+      "source_role_id": "role_0020",
+      "target_role_id": "role_0014"
+    },
+    {
+      "raw_edge_count": 1425280,
+      "source_role_id": "role_0020",
+      "target_role_id": "role_0019"
+    },
+    {
+      "raw_edge_count": 1071000,
+      "source_role_id": "role_0020",
+      "target_role_id": "role_0020"
+    }
+  ],
+  "role_nodes": [
+    {
+      "contains_perfect": true,
+      "contains_reverse_perfect": false,
+      "count": 1,
+      "distance_pairs_present": [
+        [
+          0,
+          5
+        ]
+      ],
+      "example_state_ids": [
+        0
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0000",
+      "role_signature": [
+        0,
+        5,
+        5,
+        0,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 10,
+      "distance_pairs_present": [
+        [
+          1,
+          4
+        ]
+      ],
+      "example_state_ids": [
+        304,
+        576,
+        1740
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0001",
+      "role_signature": [
+        1,
+        4,
+        4,
+        1,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 110,
+      "distance_pairs_present": [
+        [
+          1,
+          5
+        ]
+      ],
+      "example_state_ids": [
+        1,
+        2,
+        3
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0002",
+      "role_signature": [
+        1,
+        5,
+        5,
+        1,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 10,
+      "distance_pairs_present": [
+        [
+          2,
+          3
+        ]
+      ],
+      "example_state_ids": [
+        3354,
+        3463,
+        22872
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0003",
+      "role_signature": [
+        2,
+        3,
+        3,
+        2,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 1390,
+      "distance_pairs_present": [
+        [
+          2,
+          4
+        ]
+      ],
+      "example_state_ids": [
+        5,
+        7,
+        14
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0004",
+      "role_signature": [
+        2,
+        4,
+        4,
+        2,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 2884,
+      "distance_pairs_present": [
+        [
+          2,
+          5
+        ]
+      ],
+      "example_state_ids": [
+        10,
+        11,
+        13
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0005",
+      "role_signature": [
+        2,
+        5,
+        5,
+        2,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 10,
+      "distance_pairs_present": [
+        [
+          3,
+          2
+        ]
+      ],
+      "example_state_ids": [
+        22678,
+        34829,
+        178404
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0006",
+      "role_signature": [
+        3,
+        2,
+        2,
+        3,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 1970,
+      "distance_pairs_present": [
+        [
+          3,
+          3
+        ]
+      ],
+      "example_state_ids": [
+        119,
+        269,
+        566
+      ],
+      "is_bidirectional_middle_role": true,
+      "role_id": "role_0007",
+      "role_signature": [
+        3,
+        3,
+        3,
+        3,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 22602,
+      "distance_pairs_present": [
+        [
+          3,
+          4
+        ]
+      ],
+      "example_state_ids": [
+        23,
+        29,
+        47
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0008",
+      "role_signature": [
+        3,
+        4,
+        4,
+        3,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 27930,
+      "distance_pairs_present": [
+        [
+          3,
+          5
+        ]
+      ],
+      "example_state_ids": [
+        43,
+        46,
+        53
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0009",
+      "role_signature": [
+        3,
+        5,
+        5,
+        3,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 10,
+      "distance_pairs_present": [
+        [
+          4,
+          1
+        ]
+      ],
+      "example_state_ids": [
+        178079,
+        181439,
+        270479
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0010",
+      "role_signature": [
+        4,
+        1,
+        1,
+        4,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 1390,
+      "distance_pairs_present": [
+        [
+          4,
+          2
+        ]
+      ],
+      "example_state_ids": [
+        5039,
+        10919,
+        15118
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0011",
+      "role_signature": [
+        4,
+        2,
+        2,
+        4,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 22602,
+      "distance_pairs_present": [
+        [
+          4,
+          3
+        ]
+      ],
+      "example_state_ids": [
+        143,
+        415,
+        719
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0012",
+      "role_signature": [
+        4,
+        3,
+        3,
+        4,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 104134,
+      "distance_pairs_present": [
+        [
+          4,
+          4
+        ]
+      ],
+      "example_state_ids": [
+        221,
+        235,
+        238
+      ],
+      "is_bidirectional_middle_role": true,
+      "role_id": "role_0013",
+      "role_signature": [
+        4,
+        4,
+        4,
+        4,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 63500,
+      "distance_pairs_present": [
+        [
+          4,
+          5
+        ]
+      ],
+      "example_state_ids": [
+        346,
+        357,
+        471
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0014",
+      "role_signature": [
+        4,
+        5,
+        5,
+        4,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": true,
+      "count": 1,
+      "distance_pairs_present": [
+        [
+          5,
+          0
+        ]
+      ],
+      "example_state_ids": [
+        362879
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0015",
+      "role_signature": [
+        5,
+        0,
+        0,
+        5,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 110,
+      "distance_pairs_present": [
+        [
+          5,
+          1
+        ]
+      ],
+      "example_state_ids": [
+        40319,
+        45359,
+        80639
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0016",
+      "role_signature": [
+        5,
+        1,
+        1,
+        5,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 2884,
+      "distance_pairs_present": [
+        [
+          5,
+          2
+        ]
+      ],
+      "example_state_ids": [
+        5759,
+        10079,
+        11519
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0017",
+      "role_signature": [
+        5,
+        2,
+        2,
+        5,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 27930,
+      "distance_pairs_present": [
+        [
+          5,
+          3
+        ]
+      ],
+      "example_state_ids": [
+        5183,
+        5279,
+        5455
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0018",
+      "role_signature": [
+        5,
+        3,
+        3,
+        5,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 63500,
+      "distance_pairs_present": [
+        [
+          5,
+          4
+        ]
+      ],
+      "example_state_ids": [
+        5261,
+        5275,
+        5278
+      ],
+      "is_bidirectional_middle_role": false,
+      "role_id": "role_0019",
+      "role_signature": [
+        5,
+        4,
+        4,
+        5,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "contains_perfect": false,
+      "contains_reverse_perfect": false,
+      "count": 19902,
+      "distance_pairs_present": [
+        [
+          5,
+          5
+        ]
+      ],
+      "example_state_ids": [
+        5386,
+        5573,
+        7099
+      ],
+      "is_bidirectional_middle_role": true,
+      "role_id": "role_0020",
+      "role_signature": [
+        5,
+        5,
+        5,
+        5,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    }
+  ]
+}

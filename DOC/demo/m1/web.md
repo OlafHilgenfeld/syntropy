@@ -18,11 +18,11 @@ python -m pytest -q tests/test_m1_web.py
 
 ## GitHub Pages nach Freigabe
 
-Vorgesehene Adresse · [olafhilgenfeld.github.io/syntropy/](https://olafhilgenfeld.github.io/syntropy/)
+[M1-Web-Demo](https://olafhilgenfeld.github.io/syntropy/) · [Interaktiver Strukturgraph](https://olafhilgenfeld.github.io/syntropy/realstate_viewer/)
 
 1. Den Pull Request in `main` übernehmen.
 2. Unter **Settings → Pages → Build and deployment → Source** die Quelle **GitHub Actions** wählen. [GitHub-Anleitung](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 3. Unter **Actions → M1 Web-Demo veröffentlichen → Run workflow** den Branch `main` wählen und den Lauf starten.
-4. Nach erfolgreichem Lauf die Adresse öffnen und den Einstieg aus der Haupt-README prüfen. Den Freigabehinweis neben dem README-Link bei der Veröffentlichung entfernen.
+4. Nach erfolgreichem Lauf die M1-Web-Demo und den Strukturgraphen öffnen. Einen Kartenzug sowie den Wechsel der Kartenzahl und das Einschalten der MCCF-Heatmap prüfen.
 
-Der Workflow startet ausschließlich manuell und veröffentlicht das Verzeichnis `web/m1`. Für jede weitere Veröffentlichung den Workflow auf `main` erneut starten.
+Der Workflow legt die M1-Demo im Stamm des Pages-Artefakts ab. Der Strukturgraph liegt unter `realstate_viewer/` und lädt die zwölf Rollenexporte aus dem benachbarten Verzeichnis `analysis_exports/`. Für jede weitere Veröffentlichung den Workflow auf `main` erneut starten.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SYNTROPY · RealState-Graph</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SYNTROPY <span>RealState-Graph</span></h1>
+      <div class="controls">
+        <label for="size">Kartenzahl <i>n</i></label>
+        <select id="size"></select>
+        <a id="download" class="button" aria-disabled="true" download>Rollen-JSON laden</a>
+      </div>
+    </header>
+    <div class="graph-toolbar">
+      <output id="summary" aria-live="polite"></output>
+      <label class="heatmap-control"><input id="heatmap-toggle" type="checkbox" autocomplete="off"> MCCF-Heatmap</label>
+      <div class="controls navigation" role="group" aria-label="Ansicht steuern">
+        <button id="zoom-out" type="button" aria-label="Verkleinern">−</button>
+        <button id="zoom-in" type="button" aria-label="Vergrößern">+</button>
+        <button id="reset" type="button">Ansicht zurücksetzen</button>
+      </div>
+    </div>
+    <output id="heatmap-status" aria-live="polite" hidden></output>
+    <section id="stage" tabindex="0" aria-label="Interaktiver Rollen-Graph" aria-describedby="help">
+      <svg id="figure" xmlns="http://www.w3.org/2000/svg" aria-label="RealState-Rollen-Graph"></svg>
+      <p id="status" role="status">Graph wird geladen …</p>
+      <div id="tooltip" role="tooltip" hidden></div>
+    </section>
+    <p id="help">Scrollen zum Zoomen, ziehen zum Verschieben. Ein Knoten zeigt Distanzpaar und Zustandszahl.</p>
+  </main>
+</body>
+</html>

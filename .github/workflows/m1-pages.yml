@@ -21,10 +21,17 @@ jobs:
           persist-credentials: false
       - name: Pages konfigurieren
         uses: actions/configure-pages@v5
-      - name: Demo-Dateien hochladen
+      - name: Pages-Dateien zusammenstellen
+        shell: bash
+        run: |
+          mkdir -p dist/pages/analysis_exports
+          cp -R web/m1/. dist/pages/
+          cp -R realstate_viewer dist/pages/
+          cp analysis_exports/realstate_role_graph_direct_n{1..12}.json dist/pages/analysis_exports/
+      - name: Pages-Dateien hochladen
         uses: actions/upload-pages-artifact@v4
         with:
-          path: web/m1
+          path: dist/pages
       - name: Demo veröffentlichen
         id: deployment
         uses: actions/deploy-pages@v4

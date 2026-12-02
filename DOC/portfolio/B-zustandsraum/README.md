@@ -32,7 +32,7 @@ Der folgende vollständige Zustandsgraph für `n=4` zeigt einerseits das starke 
 
 Jeder Knoten steht für eine *Signaturklasse*. Seine Zahl zählt ihre Zustände. Kanten sind Übergänge zwischen *Signaturklasse* in einem Zug.
 
-[Interaktiven Zustandsgraphen öffnen](http://127.0.0.1:8765/realstate_viewer/)
+[Interaktiven Strukturgraphen öffnen](https://olafhilgenfeld.github.io/syntropy/realstate_viewer/)
 
 **Direkte Vorhersagbarkeit aus einer Permutation**
 - **P-Features**: Um die Frage zu klären, wie gut aus der Anordnung eines Zustandes dessen Distanzpaar `(dP,dR)` geschätzt werden kann, wurden zwölf Permutationsmerkmale implementiert. Diese messen Breakpoints, erhaltene Nachbarschaften, dichte Blöcke und monotone Runs. [P-Features](../../../features/p_features.py)
