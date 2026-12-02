@@ -389,24 +389,6 @@ def make_feature_push_m_unique_tokens_touched_policy() -> DiagnosticFeaturePushP
     )
 
 
-def make_feature_push_m_repetition_rate_direction_policy() -> DiagnosticFeaturePushPolicy:
-    """Create the diagnostic policy that maximizes m_repetition_rate_direction after the initial move."""
-    return DiagnosticFeaturePushPolicy(
-        policy_id="feature_push_m_repetition_rate_direction",
-        target_feature="m_repetition_rate_direction",
-        kind="repetition_rate",
-    )
-
-
-def make_feature_push_m_repetition_rate_blocksize_policy() -> DiagnosticFeaturePushPolicy:
-    """Create the diagnostic policy that maximizes m_repetition_rate_blocksize after the initial move."""
-    return DiagnosticFeaturePushPolicy(
-        policy_id="feature_push_m_repetition_rate_blocksize",
-        target_feature="m_repetition_rate_blocksize",
-        kind="repetition_rate",
-    )
-
-
 def make_feature_push_m_repetition_rate_token_use_policy() -> DiagnosticFeaturePushPolicy:
     """Create the diagnostic policy that maximizes m_repetition_rate_token_use after the initial move."""
     return DiagnosticFeaturePushPolicy(
@@ -422,7 +404,5 @@ def diagnostic_feature_push_policies() -> list[DiagnosticFeaturePushPolicy]:
         make_feature_push_a_dist_to_solved_policy(),
         make_feature_push_e_total_deadhead_distance_policy(),
         make_feature_push_m_unique_tokens_touched_policy(),
-        make_feature_push_m_repetition_rate_direction_policy(),
-        make_feature_push_m_repetition_rate_blocksize_policy(),
         make_feature_push_m_repetition_rate_token_use_policy(),
     ]

@@ -13,7 +13,7 @@ from matplotlib.ticker import MaxNLocator, MultipleLocator
 import numpy as np
 
 
-CASE = Path(__file__).resolve().parents[1] / "DOC/portfolio/B-featureanalyse"
+CASE = Path(__file__).resolve().parents[1] / "DOC/portfolio/C-featureanalyse"
 COLORS = {
     "feature_push_a_dist_to_solved": "tab:red",
     "feature_push_m_unique_tokens_touched": "tab:brown",

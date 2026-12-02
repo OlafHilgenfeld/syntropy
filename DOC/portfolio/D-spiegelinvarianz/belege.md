@@ -28,4 +28,4 @@ QT_QPA_PLATFORM=offscreen python -m pytest -q -ra \
   tests/test_m1_controller.py tests/test_m1_desktop.py
 ```
 
-Die Tests prüfen unter anderem die exakte Anzeige bei allen vier Flagübergängen, die Äquivarianz der Zufallspolicy und die registrierten Feature-Transformationen. Der öffentliche Spiegelvertrag nimmt 21 als `internal_only` markierte Merkmale aus. Die Parametrisierung weist sie im Testbericht als Skips aus. [Spiegelvertragstests](../../../tests/test_feature_symmetry.py) · [M1-Nachweise](../../demo/m1/nachweise.md#ak-01-bis-ak-17)
+Die Tests prüfen unter anderem die exakte Anzeige bei allen vier Flagübergängen, die Äquivarianz der Zufallspolicy und die registrierten Feature-Transformationen. Die Symmetrieprüfung verwendet die Klassen des öffentlichen Feature-Registers. Die zwölf P-Features werden im Kleinversuch zur Zustandsraumanalyse gesondert geprüft. [Spiegelvertragstests](../../../tests/test_feature_symmetry.py) · [M1-Nachweise](../../demo/m1/nachweise.md#ak-01-bis-ak-17)

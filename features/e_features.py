@@ -155,18 +155,9 @@ class ETotalWork:
 # ─────────────────────────────
 
 E_FEATURES = [
-    # Basis
     EMoveWorkUnits(),
-
-    # Abgeleitet (ehemals Leaf)
     ENumMoves(),
-    ETotalDistance(),
     ETotalDeadheadDistance(),
-    EMaxSingleDistance(),
-    ETotalTokensMoved(),
-    EMaxBlockSize(),
-    ENumBlockMoves(),
-    ENumSingleMoves(),
     ETotalWork(),
 ]
 
@@ -184,10 +175,11 @@ def _get_e_engine() -> object:
     if _E_ENGINE is None:
         # Lazy import: vermeidet Import-Zyklen beim Laden des Moduls
         from .feature_engine import FeatureEngine, FeatureRegistry, register_feature_list
-        from .m_features import MBlocksizes, MDestinations, MMoveDistances, MSources
+        from .m_features import MBlocksizes, MDestinations, MMoveDistances, MMoveSignedDisps, MSources
 
         reg = FeatureRegistry()
-        register_feature_list(reg, E_FEATURES + [MBlocksizes(), MMoveDistances(), MDestinations(), MSources()])
+        movement_dependencies = [MBlocksizes(), MMoveSignedDisps(), MMoveDistances(), MDestinations(), MSources()]
+        register_feature_list(reg, E_FEATURES + movement_dependencies)
         _E_ENGINE = FeatureEngine(reg)
     return _E_ENGINE
 

@@ -83,6 +83,6 @@ mirror_flag ist Teil der Darstellungsrekonstruktion, nicht Teil der semantischen
 
 Der [Batch-Runner](../../../../core/batch_runner.py) und das
 [Logschema](../../../../core/log_schema.py) zeigen den kanonischen Runtime-Pfad.
-Die [Spiegelfallstudie](../../../portfolio/C-spiegelinvarianz/README.md) weist die Anzeigeprojektion und den
+Die [Spiegelfallstudie](../../../portfolio/D-spiegelinvarianz/README.md) weist die Anzeigeprojektion und den
 M1-Status mit Tests nach. Die Replay-Regeln beschreiben die historische
 Runtime-Vereinbarung. Der M1-Einstieg umfasst Quellstart und Live-Partie.

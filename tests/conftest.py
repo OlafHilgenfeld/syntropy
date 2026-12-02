@@ -108,5 +108,5 @@ def smoke_feature_ids() -> object:
         "m_blocksizes",
         "m_move_distances",
         "e_num_moves",
-        "e_total_distance",
+        "e_total_work",
     )

@@ -29,7 +29,7 @@ def _public_metadata() -> dict[str, object]:
 
 
 _PUBLIC_METADATA_CACHE: dict[str, object] | None = None
-CANONICAL_INPUT_FEATURES = {"a_dist_to_perfect", "a_is_perfect", "a_rank_displacement_sum"}
+CANONICAL_INPUT_FEATURES = {"a_dist_to_perfect", "a_is_perfect"}
 
 
 def iter_feature_names() -> list[str]:
@@ -165,39 +165,6 @@ def _equivariant_sign_only_value(value: object) -> object:
     if isinstance(value, (int, float)):
         return -value
     return _mirror_scalar(value)
-
-
-def _canonicalize_numeric_sequence(values: list[int] | tuple[int, ...]) -> tuple[int, ...]:
-    """Return lexicographically canonical orientation for a one-dimensional integer sequence."""
-    seq = tuple(int(v) for v in values)
-    rev = tuple(reversed(seq))
-    return seq if seq <= rev else rev
-
-
-def _dist_signature(state: GameState, engine: FeatureEngine) -> tuple[int, int, int, int]:
-    """Return canonicalized solved-distance signature components used by distance features."""
-    values = engine.eval_many(
-        state,
-        [
-            "a_segment_inconsistencies",
-            "a_num_color_segments",
-            "a_num_colors",
-            "a_num_monotonic_segments",
-        ],
-    )
-    incs = values["a_segment_inconsistencies"]
-    if isinstance(incs, list):
-        canonical_incs = _canonicalize_numeric_sequence(incs)
-    elif isinstance(incs, tuple):
-        canonical_incs = _canonicalize_numeric_sequence(incs)
-    else:
-        raise AssertionError("a_segment_inconsistencies must be a list[int] or tuple[int, ...].")
-    return (
-        int(sum(canonical_incs)),
-        int(values["a_num_color_segments"]),
-        int(values["a_num_colors"]),
-        int(values["a_num_monotonic_segments"]),
-    )
 
 
 def _commit_move(state: GameState, move: dict[str, int]) -> None:
@@ -338,29 +305,27 @@ def test_m_net_displacement_is_antisymmetric_on_rollout_states() -> None:
         }
 
 
-def test_a_block_list_features_are_reverse_equivariant() -> None:
-    """Validate explicit reverse-equivariant behavior for a_segment_classes and a_segment_colors."""
+def test_a_segment_list_features_are_reverse_equivariant() -> None:
+    """Validate explicit reverse-equivariant behavior for a_segment_values and a_segment_colors."""
     engine = _feature_engine()
     for seed in range(100):
         left = state_from_seed(seed)
         right = mirror_state(left)
-        values_left = engine.eval_many(left, ["a_segment_classes", "a_segment_colors"])
-        values_right = engine.eval_many(right, ["a_segment_classes", "a_segment_colors"])
-        assert _equivariant_reverse_value(values_left["a_segment_classes"]) == values_right["a_segment_classes"]
+        values_left = engine.eval_many(left, ["a_segment_values", "a_segment_colors"])
+        values_right = engine.eval_many(right, ["a_segment_values", "a_segment_colors"])
+        assert _equivariant_reverse_value(values_left["a_segment_values"]) == values_right["a_segment_values"]
         assert _equivariant_reverse_value(values_left["a_segment_colors"]) == values_right["a_segment_colors"]
 
 
-def test_dist_features_are_mirror_invariant_with_canonical_signature() -> None:
+def test_dist_features_are_mirror_invariant_on_canonical_input() -> None:
     """Validate a_dist_to_solved and a_dist_to_perfect stay mirror invariant with canonicalized inputs."""
     engine = _feature_engine()
     for seed in range(100):
         left = state_from_seed(seed)
         right = mirror_state(left)
-        assert _dist_signature(left, engine) == _dist_signature(right, engine)
         left_canonical, _ = canonicalize(left)
         right_canonical, _ = canonicalize(right)
-        dist_left = engine.eval_many(left_canonical, ["a_dist_to_solved", "a_dist_to_perfect", "a_rank_displacement_sum"])
-        dist_right = engine.eval_many(right_canonical, ["a_dist_to_solved", "a_dist_to_perfect", "a_rank_displacement_sum"])
+        dist_left = engine.eval_many(left_canonical, ["a_dist_to_solved", "a_dist_to_perfect"])
+        dist_right = engine.eval_many(right_canonical, ["a_dist_to_solved", "a_dist_to_perfect"])
         assert int(dist_left["a_dist_to_solved"]) == int(dist_right["a_dist_to_solved"])
         assert int(dist_left["a_dist_to_perfect"]) == int(dist_right["a_dist_to_perfect"])
-        assert int(dist_left["a_rank_displacement_sum"]) == int(dist_right["a_rank_displacement_sum"])

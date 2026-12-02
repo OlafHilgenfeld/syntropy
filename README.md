@@ -1,10 +1,15 @@
 # SYNTROPY
 
-SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Spielkarten. Dieses Portfolio dokumentiert ausführbare Experimente, Softwareentscheidungen und die Zusammenarbeit mit KI-Assistenten.
+SYNTROPY ist ein Forschungs- und Softwareentwicklungsprojekt über das Sortieren von Spielkarten.
+Das Projekt untersucht die kürzesten Zugwege, die Struktur des entstehenden Zustandsraums und messbare Unterschiede zwischen verschiedenen Lösungswegen.
+
+Dieses Portfolio dokumentiert den Erkenntnisstand, ausführbare Experimente,  offene Fragen, Softwareentscheidungen und die Entwicklung eines Projektgedächtnisses.
+
 
 ## Geschichte und Ausgangslage
 
 Beim Sortieren von Spielkarten vor Beginn einer Skatrunde trat die Frage auf, wieviele Züge dafür maximal gebraucht werden. Ein Zug beschreibt dabei das Umstecken einer Karte oder auch mehrerer nebeneinander liegender Karten innerhalb der 10 Karten der Hand.
+
 Das angestrebte Sortierergebnis ist wie folgt definiert:
 - die Karten bilden genau ein Cluster pro Farbe
 - innerhalb dieser Cluster sind die Karten nach Wert sortiert
@@ -15,42 +20,49 @@ Beispiel: ♦7, ♦8, ♦10, ♥9, ♥10, ♤8, ♤D, ♤K, ♤A, ♧A
 
 Aus den Bedingungen folgt, dass eine perfekte Sortierung nicht von ihrem Spiegelbild unterschieden wird. Beide Anordnungen sind gleichwertig.
 
-♧A, ♤A, ♤K, ♤D, ♤8, ♥10, ♥9, ♦10, ♦8, ♦7 ist also ebenfalls perfekt sortiert
+
+## Abstraktion, Begriffe
+
+Zur Greifbarmachung als Forschungsgegenstand wurde zunächst das Kartenbild vereinfacht.
+1. Die Spielfarbe wird zu Hintergrundfarbe.
+	- Karo -> Rot
+	- Herz -> Gelb
+	- Pik -> Grün
+	- Kreuz -> Blau
+2. Die Kartenwerte werden zu 1 bis 8.
+
+Es wurden u.a. folgende Begriffe eingeführt:
+- `P` = Perfekte Sortierung (`PERFECT`)![PERFECT](DOC/demo/m1/m1-perfect.png)
+- `R` = Spiegelbild von `P`
+- Zug = eine Sortierbewegung
+
+Es wurde eine weitere gültige Sortierung wie folgt definiert:
+- die Karten bilden genau ein Cluster pro Farbe
+- innerhalb dieser Cluster sind die Karten nach Wert sortiert
+Dies ist eine abgeschwächte Version von `P` und wird forthin als `SOLVED` bezeichnet.
+![SOLVED](DOC/demo/m1/m1-solved.png)
+
+
+## Zugmechanik
+
+Zur Veranschaulichung kann die Zugmechanik direkt ausprobiert werden. In einer Hand mit zehn Karten lassen sich Einzelkarten direkt bewegen oder zusammenhängende Karten vorher  markieren. Die Oberfläche zeigt die Zugzahl und den Spielstatus (`PLAYING`, `SOLVED`, `PERFECT`).
+[Zugmechanik im Browser probieren](http://127.0.0.1:8000/)
 
 
 ## Forschungsfragen
 
-1. Wie viele Blockzüge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
-2. Lassen sich unterschiedliche Klassen von Lösungswegen anhand mehrdimensionaler Merkmale so gewichten, dass ihre Bewertungen statistisch äquivalent sind?
+1. Wie viele Züge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand (`P` oder `R`) zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
+2. Lassen sich unterschiedliche Arten von Lösungswegen durch die Gewichtung mehrerer Klassen von Merkmalen, so bewerten dass sie statistisch äquivalent sind?
 
-Breitensuche liefert exakte Distanzen in den untersuchten Permutationsgraphen. Merkmalsmessungen unterscheiden Lösungswege mit demselben Endzustand. Die Frage nach statistisch gleichwertiger Bewertung bleibt offen. Tests belegen den dokumentierten Spiegelvertrag und die Referenzparität ausgewählter Optimierungen.
-
-[![Sechs Kartenpermutationen mit zwölf legalen Verbindungen, BFS-Distanzpaaren und Adjazenzmatrix](DOC/portfolio/A-zustandsraum/diagramme/zustandsgraph-n3-adjazenz.png)](DOC/portfolio/A-zustandsraum/README.md)
 
 ## Fallstudien
 
 | Fallstudie | Beleg |
 | --- | --- |
-| [A · Zustandsraumanalyse](DOC/portfolio/A-zustandsraum/README.md) | BFS-Distanzen, strukturelle Signaturklassen und MCCF |
-| [B · Multidimensionale Featureanalyse](DOC/portfolio/B-featureanalyse/README.md) | Zehn Merkmale, unterschiedliche Lösungsprofile und der Auswertungsgraph |
-| [C · Spiegelinvarianz](DOC/portfolio/C-spiegelinvarianz/README.md) | Spiegeloperatoren, kanonischer Zustand und sichtbare Reihenfolge |
-| [D · Semantikerhaltende Optimierung](DOC/portfolio/D-optimierung/README.md) | NumPy-Zugbasis und Vergleiche mit der Referenz |
+| [A · Breitensuche bis `n=12`](DOC/portfolio/A-breitensuche/README.md) | Forschungsfrage 1. |
+| [B · Zustandsraumanalyse](DOC/portfolio/B-zustandsraum/README.md) | BFS-Distanzen, strukturelle Signaturklassen und MCCF |
+| [C · Multidimensionale Featureanalyse](DOC/portfolio/C-featureanalyse/README.md) | Zehn Merkmale, unterschiedliche Lösungsprofile und der Auswertungsgraph |
+| [D · Spiegelinvarianz](DOC/portfolio/D-spiegelinvarianz/README.md) | Spiegeloperatoren, kanonischer Zustand und sichtbare Reihenfolge |
 | [E · Agentische Qualitätssicherung](DOC/portfolio/E-agentische-qs/README.md) | Anforderungen, positive und negative Tests sowie Review-Gates |
-
-## Interaktive Demonstration
-
-Die lokale M1-Anwendung zeigt die Zugmechanik in Rot, Orange, Grün und Blau. Einzelne Karten oder markierte Blöcke lassen sich mit der Maus verschieben. [Starten und bedienen](DOC/demo/m1/README.md)
-
-## Tests
-
-Mit Python **3.10.6** aus dem Stammverzeichnis ausführen.
-
-```sh
-python3.10 -m venv .venv-test
-source .venv-test/bin/activate
-python -m pip install -r requirements-test.txt
-python -m pip check
-QT_QPA_PLATFORM=offscreen python -m pytest -q -n auto
-```
 
 [Technische Snapshots](DOC/SNAPSHOTS/META/SNAPSHOT_INDEX.md) · [Copyright · All Rights Reserved](COPYRIGHT.md) · [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md)

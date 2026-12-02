@@ -9,7 +9,7 @@ Datum: 2026-11-23
 
 ## Kontext
 
-Die Engine verwendet den kanonischen Zustand für fachliche Auswertung und Terminierung. M1 muss zugleich nach jedem Zug die exakte Spielerreihenfolge anzeigen. Die Bestandsprüfung weist eine sichtbare Spiegelung nach einem gültigen NiceGUI-Zug nach, weil der bestehende Adapter das Orientierungsflag verwirft. [Runtime-Vertrag](../10_architecture/SNAPSHOT-CANONICAL-SEMANTIC-RUNTIME-001.md) · [Spiegelinvarianz](../../../portfolio/C-spiegelinvarianz/README.md)
+Die Engine verwendet den kanonischen Zustand für fachliche Auswertung und Terminierung. M1 muss zugleich nach jedem Zug die exakte Spielerreihenfolge anzeigen. Die Bestandsprüfung weist eine sichtbare Spiegelung nach einem gültigen NiceGUI-Zug nach, weil der bestehende Adapter das Orientierungsflag verwirft. [Runtime-Vertrag](../10_architecture/SNAPSHOT-CANONICAL-SEMANTIC-RUNTIME-001.md) · [Spiegelinvarianz](../../../portfolio/D-spiegelinvarianz/README.md)
 
 ## Entscheidung
 

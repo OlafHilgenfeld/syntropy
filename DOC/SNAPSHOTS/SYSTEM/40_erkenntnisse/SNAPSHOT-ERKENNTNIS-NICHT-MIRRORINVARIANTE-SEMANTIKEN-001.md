@@ -67,4 +67,4 @@ Für SYNTROPY ist das canonical.
 
 ## Belege
 
-[Feature-Register](../../../FEATURE_REGISTER.md) · [Spiegeltests und M1-Projektion](../../../portfolio/C-spiegelinvarianz/README.md)
+[Feature-Register](../../../FEATURE_REGISTER.md) · [Spiegeltests und M1-Projektion](../../../portfolio/D-spiegelinvarianz/README.md)
