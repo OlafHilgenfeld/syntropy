@@ -23,7 +23,7 @@ Aus den Bedingungen folgt, dass eine perfekte Sortierung nicht von ihrem Spiegel
 
 ## Abstraktion, Begriffe
 
-Zur Greifbarmachung als Forschungsgegenstand wurde zunächst das Kartenbild:
+Zur Greifbarmachung als Forschungsgegenstand wurde zunächst das Kartenbild vereinfacht.
 1. Die Spielfarbe wird zu Hintergrundfarbe.
 	- Karo -> Rot
 	- Herz -> Gelb
@@ -31,9 +31,10 @@ Zur Greifbarmachung als Forschungsgegenstand wurde zunächst das Kartenbild:
 	- Kreuz -> Blau
 2. Die Kartenwerte werden zu 1 bis 8.
 
-Es wurden Begriffe eingeführt:
+Es wurden u.a. folgende Begriffe eingeführt:
 - `P` = Perfekte Sortierung (`PERFECT`)![PERFECT](DOC/demo/m1/m1-perfect.png)
 - `R` = Spiegelbild von `P`
+- Zug = eine Sortierbewegung
 
 Es wurde eine weitere gültige Sortierung wie folgt definiert:
 - die Karten bilden genau ein Cluster pro Farbe
@@ -50,7 +51,7 @@ Zur Veranschaulichung kann die Zugmechanik direkt ausprobiert werden. In einer H
 
 ## Forschungsfragen
 
-1. Wie viele Züge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
+1. Wie viele Züge sind mindestens erforderlich, um eine Kartenpermutation in einen definierten Zielzustand (`P` oder `R`) zu überführen, und welche Strukturen ergeben sich im Zustandsraum?
 2. Lassen sich unterschiedliche Arten von Lösungswegen durch die Gewichtung mehrerer Klassen von Merkmalen, so bewerten dass sie statistisch äquivalent sind?
 
 

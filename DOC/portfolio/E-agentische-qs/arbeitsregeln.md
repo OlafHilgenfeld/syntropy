@@ -16,4 +16,4 @@ Die Verweise auf Task-Auto und den gesonderten Policy-/FastPath-Arbeitsmodus sin
 4. Normale Prüfungen ohne Golden-Schreibmodus laufen lassen. Ein vorgeschlagenes Update der Referenzdaten braucht einen eigenen Auftrag und eine Begründung.
 5. Befunde, Änderungen, offene Entscheidungen und Prüfergebnisse in einem Abschlussbericht festhalten. Freigabeentscheidungen nur mit dem jeweiligen Beleg zuordnen.
 
-Der Auswahlindex ist ein kleines Prüfbeispiel. Pflichtfelder und deren Format lassen sich maschinell prüfen. Eine Änderung am fachlichen Inhalt braucht zusätzlich die passenden fachlichen Tests oder eine dokumentierte Entscheidung. [Validator-Fallstudie](README.md) · [FastPath-Vergleich](../D-optimierung/README.md)
+Der Auswahlindex ist ein kleines Prüfbeispiel. Pflichtfelder und deren Format lassen sich maschinell prüfen. Eine Änderung am fachlichen Inhalt braucht zusätzlich die passenden fachlichen Tests oder eine dokumentierte Entscheidung. [Validator-Fallstudie](README.md)

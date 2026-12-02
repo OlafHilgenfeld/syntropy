@@ -50,4 +50,16 @@ Beispiele:
 **Beobachtung:**
 - Drei kurze Zugfolgen erreichen denselben Endzustand mit unterschiedlichen Aufwand- und Zugmustern. Die Beispiele messen Einzelmerkmale. Eine statistische Gleichwertigkeit und geeignete Gewichte bleiben zu prüfen. [Reproduzierbares Beispiel](belege.md#drei-wege-zum-selben-endzustand)
 
+**Beispiel aus 1000seed-Batch-Lauf mit 4 Policies**
+Es wurden 1000 zufällige Hände von je 4 Policies gespielt. Maximal wurden 12 Züge ausgeführt.
+- *random_fast_numpy* – Baseline-Policiy führt zufällige Züge aus
+- *greedy_effort_numpy* – minimiert zuerst Distanz zu `P/R` (`a_dist_to_perfect`) und wählt bei Gleichstand (Tie-Break) den Zug mit kleinerem Aufwand (`e_move_work_units` (`e_total_work` ist dessen Integral))
+- *feature_push_m_unique_tokens_touched* – minimiert zuerst Distanz zu `PERFECT` und bei Tie-Break den Zuwachs an bisher bewegten Karten (`m_unique_tokens_touched`)
+- *feature_push_a_dist_to_solved* – minimiert nur Distanz zu `SOLVED` (`a_dist_to_solved`)
+
+Die 3 Histogramme pro Feature zeigen:
+- `end` – Werte zum Endstand
+- `start` ODER `raw` – Werte zu Beginn (vor 1. Zug) ODER akkumuliert über alle Züge
+- `end | policy target reached` – Werte zum Endstand wenn `PERFECT` oder  `SOLVED` (nur bei *feature_push_a_dist_to_solved*) erreicht wurde
+
 [Histogramme für neun skalare Merkmale und Stichprobenbeschreibung](belege.md#historische-histogramme)
